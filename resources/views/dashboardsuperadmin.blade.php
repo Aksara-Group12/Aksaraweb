@@ -16,9 +16,9 @@
 			display: flex;
 			justify-content: space-between;
 			align-items: center;
-			margin-bottom: 22px;
+			margin-bottom: 16px;
 			flex-wrap: wrap;
-			gap: 12px;
+			gap: 10px;
 		}
 
 		/* Filter Action Bar (Reference Gambar 2) */
@@ -26,24 +26,32 @@
 			display: flex;
 			align-items: center;
 			justify-content: flex-end;
-			gap: 10px;
+			gap: 8px;
 		}
 
 		.btn-filter-trigger {
 			background: #2563EB;
 			color: #FFFFFF;
 			border: 1px solid #2563EB;
-			border-radius: 8px;
-			padding: 8px 18px;
-			font-size: 0.825rem;
+			border-radius: 7px;
+			padding: 6px 12px;
+			font-size: 0.78rem;
 			font-weight: 600;
 			cursor: pointer;
 			display: inline-flex;
 			align-items: center;
-			gap: 8px;
+			gap: 6px;
+			line-height: 1.25;
 			transition: all 0.2s ease;
-			box-shadow: 0 1px 2px rgba(37, 99, 235, 0.15);
-			font-family: inherit;
+			box-shadow: 0 1px 2px rgba(37, 99, 235, 0.14);
+			font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
+		}
+
+		.btn-filter-trigger svg,
+		.btn-filter-trigger i {
+			width: 13px !important;
+			height: 13px !important;
+			flex-shrink: 0;
 		}
 
 		.btn-filter-trigger:hover {
@@ -54,25 +62,33 @@
 		.btn-filter-trigger.is-active {
 			background: #1E40AF;
 			border-color: #1E40AF;
-			box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+			box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.22);
 		}
 
 		.btn-outline-action {
 			background: #FFFFFF;
 			color: #09090B;
 			border: 1px solid #E4E4E7;
-			border-radius: 8px;
-			padding: 8px 16px;
-			font-size: 0.825rem;
+			border-radius: 7px;
+			padding: 6px 12px;
+			font-size: 0.78rem;
 			font-weight: 600;
 			cursor: pointer;
 			display: inline-flex;
 			align-items: center;
-			gap: 8px;
+			gap: 6px;
+			line-height: 1.25;
 			transition: all 0.15s ease;
 			box-shadow: 0 1px 2px rgba(0,0,0,0.03);
-			font-family: inherit;
+			font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
 			text-decoration: none;
+		}
+
+		.btn-outline-action svg,
+		.btn-outline-action i {
+			width: 13px !important;
+			height: 13px !important;
+			flex-shrink: 0;
 		}
 
 		.btn-outline-action:hover {
@@ -84,9 +100,9 @@
 		.superadmin-filter-panel {
 			background: #FFFFFF;
 			border: 1px solid #E4E4E7;
-			border-radius: 14px;
-			padding: 22px 24px;
-			margin-bottom: 22px;
+			border-radius: 11px;
+			padding: 16px 18px;
+			margin-bottom: 18px;
 			box-shadow: 0 1px 3px rgba(0,0,0,0.03);
 			animation: slideDownFade 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 		}
@@ -123,7 +139,7 @@
 		}
 
 		.filter-field-label {
-			font-size: 0.8rem;
+			font-size: 0.75rem;
 			font-weight: 600;
 			color: #09090B;
 		}
@@ -143,9 +159,9 @@
 			width: 100%;
 			background: #FFFFFF;
 			border: 1px solid #E4E4E7;
-			border-radius: 8px;
-			padding: 9px 12px;
-			font-size: 0.825rem;
+			border-radius: 7px;
+			padding: 7px 10px;
+			font-size: 0.78rem;
 			color: #09090B;
 			outline: none;
 			transition: all 0.15s ease;
@@ -176,14 +192,15 @@
 			background: #FFFFFF;
 			color: #09090B;
 			border: 1px solid #E4E4E7;
-			border-radius: 8px;
-			padding: 9px 18px;
-			font-size: 0.825rem;
+			border-radius: 7px;
+			padding: 7px 13px;
+			font-size: 0.78rem;
 			font-weight: 600;
 			cursor: pointer;
 			display: inline-flex;
 			align-items: center;
-			gap: 6px;
+			gap: 5px;
+			line-height: 1.25;
 			text-decoration: none;
 			transition: all 0.15s ease;
 		}
@@ -196,15 +213,23 @@
 			background: #09090B;
 			color: #FFFFFF;
 			border: 1px solid #09090B;
-			border-radius: 8px;
-			padding: 9px 22px;
-			font-size: 0.825rem;
+			border-radius: 7px;
+			padding: 7px 15px;
+			font-size: 0.78rem;
 			font-weight: 600;
 			cursor: pointer;
 			display: inline-flex;
 			align-items: center;
-			gap: 6px;
+			gap: 5px;
+			line-height: 1.25;
 			transition: all 0.15s ease;
+		}
+
+		.btn-filter-reset svg, .btn-filter-reset i,
+		.btn-filter-submit svg, .btn-filter-submit i {
+			width: 13px !important;
+			height: 13px !important;
+			flex-shrink: 0;
 		}
 
 		.btn-filter-submit:hover {
@@ -215,15 +240,15 @@
 		.shadcn-cards-grid {
 			display: grid;
 			grid-template-columns: repeat(4, 1fr);
-			gap: 16px;
-			margin-bottom: 22px;
+			gap: 14px;
+			margin-bottom: 18px;
 		}
 
 		.shadcn-card {
 			background: #FFFFFF;
 			border: 1px solid #E4E4E7;
-			border-radius: 12px;
-			padding: 20px 22px;
+			border-radius: 10px;
+			padding: 15px 18px;
 			box-shadow: 0 1px 3px rgba(0,0,0,0.02);
 			transition: border-color 0.2s ease, box-shadow 0.2s ease;
 		}
@@ -237,11 +262,11 @@
 			display: flex;
 			justify-content: space-between;
 			align-items: center;
-			margin-bottom: 10px;
+			margin-bottom: 8px;
 		}
 
 		.shadcn-card-label {
-			font-size: 0.85rem;
+			font-size: 0.8rem;
 			font-weight: 500;
 			color: #09090B;
 			margin: 0;
@@ -256,12 +281,12 @@
 
 		.shadcn-card-icon i,
 		.shadcn-card-icon svg {
-			width: 16px;
-			height: 16px;
+			width: 14px;
+			height: 14px;
 		}
 
 		.shadcn-card-value {
-			font-size: 1.65rem;
+			font-size: 1.4rem;
 			font-weight: 700;
 			color: #09090B;
 			letter-spacing: -0.025em;
@@ -270,7 +295,7 @@
 		}
 
 		.shadcn-card-subtext {
-			font-size: 0.75rem;
+			font-size: 0.72rem;
 			color: #71717A;
 			margin: 0;
 		}
@@ -279,15 +304,15 @@
 		.shadcn-main-grid {
 			display: grid;
 			grid-template-columns: 4fr 3fr;
-			gap: 16px;
-			margin-bottom: 22px;
+			gap: 14px;
+			margin-bottom: 18px;
 		}
 
 		.shadcn-panel-card {
 			background: #FFFFFF;
 			border: 1px solid #E4E4E7;
-			border-radius: 12px;
-			padding: 24px;
+			border-radius: 10px;
+			padding: 18px 20px;
 			box-shadow: 0 1px 3px rgba(0,0,0,0.02);
 			transition: border-color 0.2s ease, box-shadow 0.2s ease;
 		}
@@ -298,20 +323,20 @@
 		}
 
 		.shadcn-panel-header {
-			margin-bottom: 20px;
+			margin-bottom: 16px;
 		}
 
 		.shadcn-panel-title {
-			font-size: 1rem;
+			font-size: 0.96rem;
 			font-weight: 600;
 			color: #09090B;
 			margin: 0;
 		}
 
 		.shadcn-panel-subtitle {
-			font-size: 0.825rem;
+			font-size: 0.78rem;
 			color: #71717A;
-			margin: 4px 0 0 0;
+			margin: 3px 0 0 0;
 		}
 
 		/* Recent Sales / Merchant List */
@@ -418,17 +443,17 @@
 	<div class="shadcn-container">
 		<!-- Top Action & Filter Header Bar (Reference Gambar 2) -->
 		<div class="shadcn-action-bar">
-			<div class="flex items-center gap-3">
+			<div style="display: flex; align-items: center; gap: 10px;">
 				@if($isFilterActive)
-					<div class="inline-flex items-center gap-2 px-3 py-1.5 bg-blue-50 border border-blue-200 rounded-full text-xs font-medium text-blue-800">
-						<span class="w-2 h-2 rounded-full bg-blue-600 animate-pulse"></span>
+					<div class="hz-filter-badge">
+						<span class="hz-filter-badge-dot"></span>
 						<span>Filter Aktif: <strong>{{ $period === 'custom' ? 'Rentang Khusus' : ($period === 'month' ? 'Bulan Ini' : ($period === 'today' ? 'Hari Ini' : ($period === 'week' ? 'Minggu Ini' : ($period === 'year' ? 'Tahun Ini' : 'Semua Data')))) }}</strong></span>
 						@if($paketId && $paketId !== 'all')
-							<span class="text-blue-400">•</span>
+							<span style="color: #60A5FA;">•</span>
 							<span>Paket: <strong>{{ $daftarPaket->firstWhere('id', $paketId)?->nama_paket ?? 'Khusus' }}</strong></span>
 						@endif
 						@if($statusLangganan && $statusLangganan !== 'all')
-							<span class="text-blue-400">•</span>
+							<span style="color: #60A5FA;">•</span>
 							<span>Status: <strong>{{ ucfirst($statusLangganan) }}</strong></span>
 						@endif
 					</div>
@@ -437,14 +462,14 @@
 
 			<div class="filter-action-wrapper">
 				<button type="button" class="btn-outline-action" onclick="openDownloadReportModal()" title="Unduh Laporan Pemesanan">
-					<i data-lucide="download" class="w-4 h-4"></i>
+					<i data-lucide="download"></i>
 					<span>Unduh Laporan</span>
 				</button>
 				<button type="button" id="btn-toggle-filter" class="btn-filter-trigger {{ $isFilterActive ? 'is-active' : '' }}" onclick="toggleSuperadminFilter()" title="Buka / Tutup Panel Filter">
-					<i data-lucide="filter" class="w-4 h-4"></i>
+					<i data-lucide="filter"></i>
 					<span>Filter</span>
 					@if($isFilterActive)
-						<span class="inline-block w-2 h-2 rounded-full bg-amber-300 ml-0.5"></span>
+						<span class="btn-filter-dot"></span>
 					@endif
 				</button>
 			</div>

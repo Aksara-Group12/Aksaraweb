@@ -135,7 +135,7 @@
 											</button>
 										@endif
 										<button type="button" class="actions-dropdown-item delete js-row-delete" data-url="{{ route('transaksi.keluar.destroy.post', $t->id) }}" style="width:100%; text-align:left;">
-											<svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" class="h-4 w-4" xmlns="http://www.w3.org/2000/svg">
+											<svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" class="h-4 w-4" width="14" height="14" style="width:14px; height:14px; flex-shrink:0;" xmlns="http://www.w3.org/2000/svg">
 												<path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
 											</svg>
 											<span>Hapus</span>

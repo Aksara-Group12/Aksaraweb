@@ -39,17 +39,17 @@
     .btn-add-primary {
         display: inline-flex;
         align-items: center;
-        gap: 8px;
-        padding: 9px 16px;
-        border-radius: 10px;
+        gap: 6px;
+        padding: 7px 13px;
+        border-radius: 8px;
         background: #0F223D;
         color: #FFFFFF;
         font-family: inherit;
-        font-size: 0.825rem;
+        font-size: 0.78rem;
         font-weight: 600;
         text-decoration: none;
         transition: all 0.15s ease;
-        box-shadow: 0 2px 6px rgba(15, 34, 61, 0.15);
+        box-shadow: 0 1px 4px rgba(15, 34, 61, 0.14);
     }
 
     .btn-add-primary:hover {

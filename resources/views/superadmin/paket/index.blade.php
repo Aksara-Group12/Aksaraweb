@@ -45,17 +45,17 @@
 	.btn-add-primary {
 		display: inline-flex;
 		align-items: center;
-		gap: 8px;
-		padding: 9px 16px;
-		border-radius: 10px;
+		gap: 6px;
+		padding: 7px 13px;
+		border-radius: 8px;
 		background: #0F223D;
 		color: #FFFFFF;
 		font-family: inherit;
-		font-size: 0.825rem;
+		font-size: 0.78rem;
 		font-weight: 600;
 		text-decoration: none;
 		transition: all 0.15s ease;
-		box-shadow: 0 2px 6px rgba(15, 34, 61, 0.15);
+		box-shadow: 0 1px 4px rgba(15, 34, 61, 0.14);
 	}
 
 	.btn-add-primary:hover {
@@ -151,29 +151,29 @@
 	/* Section Cards */
 	.content-card {
 		background: #FFFFFF;
-		border-radius: 18px;
+		border-radius: 14px;
 		border: 1px solid rgba(226, 232, 240, 0.95);
-		padding: 24px;
-		box-shadow: 0 4px 16px -2px rgba(15, 34, 61, 0.04);
-		margin-bottom: 24px;
+		padding: 18px 20px;
+		box-shadow: 0 2px 10px -2px rgba(15, 34, 61, 0.04);
+		margin-bottom: 18px;
 	}
 
 	.content-card-header {
-		margin-bottom: 20px;
-		padding-bottom: 14px;
+		margin-bottom: 16px;
+		padding-bottom: 12px;
 		border-bottom: 1px solid #F1F5F9;
 	}
 
 	.section-title {
 		font-family: 'Newsreader', Georgia, serif;
-		font-size: 1.35rem;
+		font-size: 1.15rem;
 		font-weight: 600;
 		color: #0F223D;
 		margin: 0;
 	}
 
 	.section-sub {
-		font-size: 0.8rem;
+		font-size: 0.78rem;
 		color: #64748B;
 		margin: 3px 0 0;
 	}
@@ -181,21 +181,21 @@
 	/* Pricing Grid */
 	.paket-pricing-grid {
 		display: grid;
-		gap: 20px;
-		grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+		gap: 16px;
+		grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
 	}
 
 	/* Standard Package Card */
 	.paket-card {
 		position: relative;
-		border-radius: 18px;
+		border-radius: 14px;
 		border: 1px solid rgba(226, 232, 240, 0.95);
 		background: #FFFFFF;
-		padding: 24px;
-		box-shadow: 0 4px 16px -2px rgba(15, 34, 61, 0.04);
+		padding: 18px 20px;
+		box-shadow: 0 2px 10px -2px rgba(15, 34, 61, 0.04);
 		display: flex;
 		flex-direction: column;
-		gap: 16px;
+		gap: 12px;
 		overflow: hidden;
 		transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 	}

@@ -26,33 +26,41 @@
 			display: flex;
 			justify-content: space-between;
 			align-items: center;
-			margin-bottom: 22px;
+			margin-bottom: 16px;
 			flex-wrap: wrap;
-			gap: 12px;
+			gap: 10px;
 		}
 
 		.filter-action-wrapper {
 			display: flex;
 			align-items: center;
 			justify-content: flex-end;
-			gap: 10px;
+			gap: 8px;
 		}
 
 		.btn-filter-trigger {
 			background: #2563EB;
 			color: #FFFFFF;
 			border: 1px solid #2563EB;
-			border-radius: 8px;
-			padding: 8px 18px;
-			font-size: 0.825rem;
+			border-radius: 7px;
+			padding: 6px 12px;
+			font-size: 0.78rem;
 			font-weight: 600;
 			cursor: pointer;
 			display: inline-flex;
 			align-items: center;
-			gap: 8px;
+			gap: 6px;
+			line-height: 1.25;
 			transition: all 0.2s ease;
-			box-shadow: 0 1px 2px rgba(37, 99, 235, 0.15);
+			box-shadow: 0 1px 2px rgba(37, 99, 235, 0.14);
 			font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
+		}
+
+		.btn-filter-trigger svg,
+		.btn-filter-trigger i {
+			width: 13px !important;
+			height: 13px !important;
+			flex-shrink: 0;
 		}
 
 		.btn-filter-trigger:hover {
@@ -63,25 +71,33 @@
 		.btn-filter-trigger.is-active {
 			background: #1E40AF;
 			border-color: #1E40AF;
-			box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+			box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.22);
 		}
 
 		.btn-outline-action {
 			background: #FFFFFF;
 			color: #09090B;
 			border: 1px solid #E4E4E7;
-			border-radius: 8px;
-			padding: 8px 16px;
-			font-size: 0.825rem;
+			border-radius: 7px;
+			padding: 6px 12px;
+			font-size: 0.78rem;
 			font-weight: 600;
 			cursor: pointer;
 			display: inline-flex;
 			align-items: center;
-			gap: 8px;
+			gap: 6px;
+			line-height: 1.25;
 			transition: all 0.15s ease;
 			box-shadow: 0 1px 2px rgba(0,0,0,0.03);
 			font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
 			text-decoration: none;
+		}
+
+		.btn-outline-action svg,
+		.btn-outline-action i {
+			width: 13px !important;
+			height: 13px !important;
+			flex-shrink: 0;
 		}
 
 		.btn-outline-action:hover {
@@ -93,9 +109,9 @@
 		.superadmin-filter-panel {
 			background: #FFFFFF;
 			border: 1px solid #E4E4E7;
-			border-radius: 14px;
-			padding: 22px 24px;
-			margin-bottom: 22px;
+			border-radius: 11px;
+			padding: 16px 18px;
+			margin-bottom: 18px;
 			box-shadow: 0 1px 3px rgba(0,0,0,0.03);
 			animation: slideDownFade 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 		}
@@ -125,7 +141,7 @@
 		}
 
 		.filter-field-label {
-			font-size: 0.8rem;
+			font-size: 0.75rem;
 			font-weight: 600;
 			color: #09090B;
 			font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
@@ -146,9 +162,9 @@
 			width: 100%;
 			background: #FFFFFF;
 			border: 1px solid #E4E4E7;
-			border-radius: 8px;
-			padding: 9px 12px;
-			font-size: 0.825rem;
+			border-radius: 7px;
+			padding: 7px 10px;
+			font-size: 0.78rem;
 			color: #09090B;
 			outline: none;
 			transition: all 0.15s ease;
@@ -178,14 +194,15 @@
 			background: #FFFFFF;
 			color: #09090B;
 			border: 1px solid #E4E4E7;
-			border-radius: 8px;
-			padding: 9px 18px;
-			font-size: 0.825rem;
+			border-radius: 7px;
+			padding: 7px 13px;
+			font-size: 0.78rem;
 			font-weight: 600;
 			cursor: pointer;
 			display: inline-flex;
 			align-items: center;
-			gap: 6px;
+			gap: 5px;
+			line-height: 1.25;
 			text-decoration: none;
 			transition: all 0.15s ease;
 		}
@@ -198,15 +215,23 @@
 			background: #09090B;
 			color: #FFFFFF;
 			border: 1px solid #09090B;
-			border-radius: 8px;
-			padding: 9px 22px;
-			font-size: 0.825rem;
+			border-radius: 7px;
+			padding: 7px 15px;
+			font-size: 0.78rem;
 			font-weight: 600;
 			cursor: pointer;
 			display: inline-flex;
 			align-items: center;
-			gap: 6px;
+			gap: 5px;
+			line-height: 1.25;
 			transition: all 0.15s ease;
+		}
+
+		.btn-filter-reset svg, .btn-filter-reset i,
+		.btn-filter-submit svg, .btn-filter-submit i {
+			width: 13px !important;
+			height: 13px !important;
+			flex-shrink: 0;
 		}
 
 		.btn-filter-submit:hover {
@@ -231,13 +256,13 @@
 
 	<!-- Toolbar Filter Periode & Aksi (Gaya Superadmin) -->
 	<div class="rk-action-bar">
-		<div class="flex items-center gap-3">
+		<div style="display: flex; align-items: center; gap: 10px;">
 			@if($isFilterActive)
-				<div class="inline-flex items-center gap-2 px-3 py-1.5 bg-blue-50 border border-blue-200 rounded-full text-xs font-medium text-blue-800">
-					<span class="w-2 h-2 rounded-full bg-blue-600 animate-pulse"></span>
+				<div class="hz-filter-badge">
+					<span class="hz-filter-badge-dot"></span>
 					<span>Filter Aktif: <strong>{{ $period === 'custom' ? 'Rentang Khusus' : ($period === 'month' ? 'Bulan Ini' : ($period === 'today' ? 'Hari Ini' : ($period === 'week' ? 'Minggu Ini' : ($period === 'year' ? 'Tahun Ini' : 'Semua Periode')))) }}</strong></span>
 					@if($startDate && $endDate)
-						<span class="text-blue-400">•</span>
+						<span style="color: #60A5FA;">•</span>
 						<span>{{ \Carbon\Carbon::parse($startDate)->format('d/m/Y') }} - {{ \Carbon\Carbon::parse($endDate)->format('d/m/Y') }}</span>
 					@endif
 				</div>
@@ -250,16 +275,16 @@
 				<input type="hidden" name="start_date" value="{{ $startDate }}">
 				<input type="hidden" name="end_date" value="{{ $endDate }}">
 				<button type="submit" class="btn-outline-action" title="Export laporan tracking produk dari pembelian hingga penjualan">
-					<i data-lucide="download" class="w-4 h-4"></i>
+					<i data-lucide="download"></i>
 					<span>Export Tracking Produk</span>
 				</button>
 			</form>
 
 			<button type="button" id="btn-toggle-rk-filter" class="btn-filter-trigger {{ $isFilterActive ? 'is-active' : '' }}" onclick="toggleRkFilter()" title="Buka / Tutup Panel Filter">
-				<i data-lucide="filter" class="w-4 h-4"></i>
+				<i data-lucide="filter"></i>
 				<span>Filter</span>
 				@if($isFilterActive)
-					<span class="inline-block w-2 h-2 rounded-full bg-amber-300 ml-0.5"></span>
+					<span class="btn-filter-dot"></span>
 				@endif
 			</button>
 		</div>
@@ -306,96 +331,96 @@
 	</div>
 
 	<!-- 1. Core Metrics Container Card -->
-	<div style="background: #FFFFFF; border-radius: 18px; border: 1px solid rgba(226, 232, 240, 0.95); box-shadow: 0 4px 16px -2px rgba(15, 34, 61, 0.04); padding: 24px; margin-bottom: 24px;">
-		<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 8px;">
+	<div style="background: #FFFFFF; border-radius: 14px; border: 1px solid rgba(226, 232, 240, 0.95); box-shadow: 0 2px 10px -2px rgba(15, 34, 61, 0.04); padding: 18px 20px; margin-bottom: 18px;">
+		<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 8px;">
 			<div>
-				<h3 style="font-family: 'Geist', 'Geist Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 1.2rem; font-weight: 700; color: #0F223D; margin: 0; line-height: 1.2; letter-spacing: -0.015em;">
+				<h3 style="font-family: 'Geist', 'Geist Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 1.05rem; font-weight: 700; color: #0F223D; margin: 0; line-height: 1.2; letter-spacing: -0.015em;">
 					Core Metrics (Indikator Utama)
 				</h3>
-				<p style="font-size: 0.8rem; color: #64748B; margin: 3px 0 0 0;">
+				<p style="font-size: 0.76rem; color: #64748B; margin: 3px 0 0 0;">
 					Periode Aktif: {{ $startDate }} s/d {{ $endDate }}
 				</p>
 			</div>
-			<span style="font-size: 0.75rem; font-weight: 700; background: rgba(197, 160, 89, 0.12); color: #9E7E36; padding: 4px 12px; border-radius: 999px;">
+			<span style="font-size: 0.72rem; font-weight: 700; background: rgba(197, 160, 89, 0.12); color: #9E7E36; padding: 3px 10px; border-radius: 999px;">
 				Ringkasan Keuangan
 			</span>
 		</div>
 
 		<!-- Grid 4 Kartu Metrik (Susunan 2x2: 2 Atas, 2 Bawah) -->
-		<div class="core-metrics-grid-2x2" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px;">
+		<div class="core-metrics-grid-2x2" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px;">
 			<!-- Card 1: Revenue -->
-			<div style="background: #FAF8F5; border: 1px solid rgba(226, 232, 240, 0.95); border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; justify-content: space-between; transition: all 0.2s ease;" onmouseover="this.style.background='#FFFFFF'; this.style.borderColor='rgba(197, 160, 89, 0.6)'; this.style.boxShadow='0 0 16px rgba(197, 160, 89, 0.15)';" onmouseout="this.style.background='#FAF8F5'; this.style.borderColor='rgba(226, 232, 240, 0.95)'; this.style.boxShadow='none';">
+			<div style="background: #FAF8F5; border: 1px solid rgba(226, 232, 240, 0.95); border-radius: 10px; padding: 15px 16px; display: flex; flex-direction: column; justify-content: space-between; transition: all 0.2s ease;" onmouseover="this.style.background='#FFFFFF'; this.style.borderColor='rgba(197, 160, 89, 0.6)'; this.style.boxShadow='0 0 16px rgba(197, 160, 89, 0.15)';" onmouseout="this.style.background='#FAF8F5'; this.style.borderColor='rgba(226, 232, 240, 0.95)'; this.style.boxShadow='none';">
 				<div>
-					<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-						<span style="font-size: 0.72rem; font-weight: 600; text-transform: uppercase; color: #64748B; letter-spacing: 0.04em;">Revenue (Pendapatan)</span>
-						<div style="width: 28px; height: 28px; border-radius: 8px; background: rgba(15, 34, 61, 0.08); display: flex; align-items: center; justify-content: center; color: #0F223D;">
-							<i data-lucide="dollar-sign" style="width: 15px; height: 15px;"></i>
+					<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+						<span style="font-size: 0.7rem; font-weight: 600; text-transform: uppercase; color: #64748B; letter-spacing: 0.04em;">Revenue (Pendapatan)</span>
+						<div style="width: 26px; height: 26px; border-radius: 7px; background: rgba(15, 34, 61, 0.08); display: flex; align-items: center; justify-content: center; color: #0F223D;">
+							<i data-lucide="dollar-sign" style="width: 14px; height: 14px;"></i>
 						</div>
 					</div>
-					<p style="font-size: 1.55rem; font-weight: 800; color: #0F223D; margin: 0; line-height: 1.2;">
-						<span style="font-size: 0.95rem; font-weight: 600; color: #C5A059;">Rp</span> {{ number_format($totalRevenue, 0, ',', '.') }}
+					<p style="font-size: 1.35rem; font-weight: 800; color: #0F223D; margin: 0; line-height: 1.2;">
+						<span style="font-size: 0.88rem; font-weight: 600; color: #C5A059;">Rp</span> {{ number_format($totalRevenue, 0, ',', '.') }}
 					</p>
 				</div>
-				<p style="font-size: 0.75rem; color: #64748B; margin: 12px 0 0 0; padding-top: 10px; border-top: 1px solid rgba(226, 232, 240, 0.8);">
+				<p style="font-size: 0.72rem; color: #64748B; margin: 10px 0 0 0; padding-top: 8px; border-top: 1px solid rgba(226, 232, 240, 0.8);">
 					{{ $totalSalesCount }} Transaksi Penjualan Selesai
 				</p>
 			</div>
 
 			<!-- Card 2: Gross Profit -->
-			<div style="background: #FAF8F5; border: 1px solid rgba(226, 232, 240, 0.95); border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; justify-content: space-between; transition: all 0.2s ease;" onmouseover="this.style.background='#FFFFFF'; this.style.borderColor='rgba(197, 160, 89, 0.6)'; this.style.boxShadow='0 0 16px rgba(197, 160, 89, 0.15)';" onmouseout="this.style.background='#FAF8F5'; this.style.borderColor='rgba(226, 232, 240, 0.95)'; this.style.boxShadow='none';">
+			<div style="background: #FAF8F5; border: 1px solid rgba(226, 232, 240, 0.95); border-radius: 10px; padding: 15px 16px; display: flex; flex-direction: column; justify-content: space-between; transition: all 0.2s ease;" onmouseover="this.style.background='#FFFFFF'; this.style.borderColor='rgba(197, 160, 89, 0.6)'; this.style.boxShadow='0 0 16px rgba(197, 160, 89, 0.15)';" onmouseout="this.style.background='#FAF8F5'; this.style.borderColor='rgba(226, 232, 240, 0.95)'; this.style.boxShadow='none';">
 				<div>
-					<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-						<span style="font-size: 0.72rem; font-weight: 600; text-transform: uppercase; color: #64748B; letter-spacing: 0.04em;">Gross Profit (Laba Kotor)</span>
-						<div style="width: 28px; height: 28px; border-radius: 8px; background: #ECFDF5; display: flex; align-items: center; justify-content: center; color: #10B981;">
-							<i data-lucide="trending-up" style="width: 15px; height: 15px;"></i>
+					<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+						<span style="font-size: 0.7rem; font-weight: 600; text-transform: uppercase; color: #64748B; letter-spacing: 0.04em;">Gross Profit (Laba Kotor)</span>
+						<div style="width: 26px; height: 26px; border-radius: 7px; background: #ECFDF5; display: flex; align-items: center; justify-content: center; color: #10B981;">
+							<i data-lucide="trending-up" style="width: 14px; height: 14px;"></i>
 						</div>
 					</div>
-					<p style="font-size: 1.55rem; font-weight: 800; color: #0F223D; margin: 0; line-height: 1.2;">
-						<span style="font-size: 0.95rem; font-weight: 600; color: #C5A059;">Rp</span> {{ number_format($grossProfit, 0, ',', '.') }}
+					<p style="font-size: 1.35rem; font-weight: 800; color: #0F223D; margin: 0; line-height: 1.2;">
+						<span style="font-size: 0.88rem; font-weight: 600; color: #C5A059;">Rp</span> {{ number_format($grossProfit, 0, ',', '.') }}
 					</p>
 				</div>
-				<div style="margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(226, 232, 240, 0.8); display: flex; justify-content: space-between; align-items: center;">
-					<span style="font-size: 0.75rem; color: #64748B;">Gross Margin:</span>
-					<span style="font-size: 0.75rem; font-weight: 700; color: #059669; background: #ECFDF5; padding: 2px 8px; border-radius: 6px;">
+				<div style="margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(226, 232, 240, 0.8); display: flex; justify-content: space-between; align-items: center;">
+					<span style="font-size: 0.72rem; color: #64748B;">Gross Margin:</span>
+					<span style="font-size: 0.72rem; font-weight: 700; color: #059669; background: #ECFDF5; padding: 2px 7px; border-radius: 6px;">
 						{{ number_format($grossMargin, 2) }}%
 					</span>
 				</div>
 			</div>
 
 			<!-- Card 3: Operating Expenses -->
-			<div style="background: #FAF8F5; border: 1px solid rgba(226, 232, 240, 0.95); border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; justify-content: space-between; transition: all 0.2s ease;" onmouseover="this.style.background='#FFFFFF'; this.style.borderColor='rgba(197, 160, 89, 0.6)'; this.style.boxShadow='0 0 16px rgba(197, 160, 89, 0.15)';" onmouseout="this.style.background='#FAF8F5'; this.style.borderColor='rgba(226, 232, 240, 0.95)'; this.style.boxShadow='none';">
+			<div style="background: #FAF8F5; border: 1px solid rgba(226, 232, 240, 0.95); border-radius: 10px; padding: 15px 16px; display: flex; flex-direction: column; justify-content: space-between; transition: all 0.2s ease;" onmouseover="this.style.background='#FFFFFF'; this.style.borderColor='rgba(197, 160, 89, 0.6)'; this.style.boxShadow='0 0 16px rgba(197, 160, 89, 0.15)';" onmouseout="this.style.background='#FAF8F5'; this.style.borderColor='rgba(226, 232, 240, 0.95)'; this.style.boxShadow='none';">
 				<div>
-					<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-						<span style="font-size: 0.72rem; font-weight: 600; text-transform: uppercase; color: #64748B; letter-spacing: 0.04em;">Operating Expenses</span>
-						<div style="width: 28px; height: 28px; border-radius: 8px; background: #FEF2F2; display: flex; align-items: center; justify-content: center; color: #EF4444;">
-							<i data-lucide="receipt" style="width: 15px; height: 15px;"></i>
+					<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+						<span style="font-size: 0.7rem; font-weight: 600; text-transform: uppercase; color: #64748B; letter-spacing: 0.04em;">Operating Expenses</span>
+						<div style="width: 26px; height: 26px; border-radius: 7px; background: #FEF2F2; display: flex; align-items: center; justify-content: center; color: #EF4444;">
+							<i data-lucide="receipt" style="width: 14px; height: 14px;"></i>
 						</div>
 					</div>
-					<p style="font-size: 1.55rem; font-weight: 800; color: #0F223D; margin: 0; line-height: 1.2;">
-						<span style="font-size: 0.95rem; font-weight: 600; color: #EF4444;">Rp</span> {{ number_format($totalOperatingExpenses, 0, ',', '.') }}
+					<p style="font-size: 1.35rem; font-weight: 800; color: #0F223D; margin: 0; line-height: 1.2;">
+						<span style="font-size: 0.88rem; font-weight: 600; color: #EF4444;">Rp</span> {{ number_format($totalOperatingExpenses, 0, ',', '.') }}
 					</p>
 				</div>
-				<p style="font-size: 0.75rem; color: #64748B; margin: 12px 0 0 0; padding-top: 10px; border-top: 1px solid rgba(226, 232, 240, 0.8);">
+				<p style="font-size: 0.72rem; color: #64748B; margin: 10px 0 0 0; padding-top: 8px; border-top: 1px solid rgba(226, 232, 240, 0.8);">
 					Total Beban Operasional Toko
 				</p>
 			</div>
 
 			<!-- Card 4: Net Profit -->
-			<div style="background: #FAF8F5; border: 1px solid rgba(226, 232, 240, 0.95); border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; justify-content: space-between; transition: all 0.2s ease;" onmouseover="this.style.background='#FFFFFF'; this.style.borderColor='rgba(197, 160, 89, 0.6)'; this.style.boxShadow='0 0 16px rgba(197, 160, 89, 0.15)';" onmouseout="this.style.background='#FAF8F5'; this.style.borderColor='rgba(226, 232, 240, 0.95)'; this.style.boxShadow='none';">
+			<div style="background: #FAF8F5; border: 1px solid rgba(226, 232, 240, 0.95); border-radius: 10px; padding: 15px 16px; display: flex; flex-direction: column; justify-content: space-between; transition: all 0.2s ease;" onmouseover="this.style.background='#FFFFFF'; this.style.borderColor='rgba(197, 160, 89, 0.6)'; this.style.boxShadow='0 0 16px rgba(197, 160, 89, 0.15)';" onmouseout="this.style.background='#FAF8F5'; this.style.borderColor='rgba(226, 232, 240, 0.95)'; this.style.boxShadow='none';">
 				<div>
-					<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-						<span style="font-size: 0.72rem; font-weight: 600; text-transform: uppercase; color: #64748B; letter-spacing: 0.04em;">Net Profit (Laba Bersih)</span>
-						<div style="width: 28px; height: 28px; border-radius: 8px; background: {{ $netProfit >= 0 ? 'rgba(197, 160, 89, 0.15)' : '#FEF2F2' }}; display: flex; align-items: center; justify-content: center; color: {{ $netProfit >= 0 ? '#C5A059' : '#EF4444' }};">
-							<i data-lucide="pie-chart" style="width: 15px; height: 15px;"></i>
+					<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+						<span style="font-size: 0.7rem; font-weight: 600; text-transform: uppercase; color: #64748B; letter-spacing: 0.04em;">Net Profit (Laba Bersih)</span>
+						<div style="width: 26px; height: 26px; border-radius: 7px; background: {{ $netProfit >= 0 ? 'rgba(197, 160, 89, 0.15)' : '#FEF2F2' }}; display: flex; align-items: center; justify-content: center; color: {{ $netProfit >= 0 ? '#C5A059' : '#EF4444' }};">
+							<i data-lucide="pie-chart" style="width: 14px; height: 14px;"></i>
 						</div>
 					</div>
-					<p style="font-size: 1.55rem; font-weight: 800; color: {{ $netProfit >= 0 ? '#0F223D' : '#DC2626' }}; margin: 0; line-height: 1.2;">
-						<span style="font-size: 0.95rem; font-weight: 600; color: #C5A059;">Rp</span> {{ number_format($netProfit, 0, ',', '.') }}
+					<p style="font-size: 1.35rem; font-weight: 800; color: {{ $netProfit >= 0 ? '#0F223D' : '#DC2626' }}; margin: 0; line-height: 1.2;">
+						<span style="font-size: 0.88rem; font-weight: 600; color: #C5A059;">Rp</span> {{ number_format($netProfit, 0, ',', '.') }}
 					</p>
 				</div>
-				<div style="margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(226, 232, 240, 0.8); display: flex; justify-content: space-between; align-items: center;">
-					<span style="font-size: 0.75rem; color: #64748B;">Net Margin:</span>
-					<span style="font-size: 0.75rem; font-weight: 700; color: {{ $netMargin >= 0 ? '#0F223D' : '#DC2626' }}; background: #F1F5F9; padding: 2px 8px; border-radius: 6px;">
+				<div style="margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(226, 232, 240, 0.8); display: flex; justify-content: space-between; align-items: center;">
+					<span style="font-size: 0.72rem; color: #64748B;">Net Margin:</span>
+					<span style="font-size: 0.72rem; font-weight: 700; color: {{ $netMargin >= 0 ? '#0F223D' : '#DC2626' }}; background: #F1F5F9; padding: 2px 7px; border-radius: 6px;">
 						{{ number_format($netMargin, 2) }}%
 					</span>
 				</div>
@@ -404,56 +429,56 @@
 	</div>
 
 	<!-- 2. Cash Flow Container Card -->
-	<div style="background: #FFFFFF; border-radius: 18px; border: 1px solid rgba(226, 232, 240, 0.95); box-shadow: 0 4px 16px -2px rgba(15, 34, 61, 0.04); padding: 24px; margin-bottom: 24px;">
-		<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; flex-wrap: wrap; gap: 8px;">
+	<div style="background: #FFFFFF; border-radius: 14px; border: 1px solid rgba(226, 232, 240, 0.95); box-shadow: 0 2px 10px -2px rgba(15, 34, 61, 0.04); padding: 18px 20px; margin-bottom: 18px;">
+		<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 8px;">
 			<div>
-				<h3 style="font-family: 'Geist', 'Geist Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 1.2rem; font-weight: 700; color: #0F223D; margin: 0; line-height: 1.2; letter-spacing: -0.015em;">
+				<h3 style="font-family: 'Geist', 'Geist Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 1.05rem; font-weight: 700; color: #0F223D; margin: 0; line-height: 1.2; letter-spacing: -0.015em;">
 					Arus Kas (Cash Flow)
 				</h3>
-				<p style="font-size: 0.8rem; color: #64748B; margin: 3px 0 0 0;">
+				<p style="font-size: 0.76rem; color: #64748B; margin: 3px 0 0 0;">
 					Pergerakan uang masuk dan uang keluar pada kas operasional.
 				</p>
 			</div>
-			<span style="font-size: 0.75rem; font-weight: 600; color: #64748B; background: #F8FAFC; border: 1px solid #E2E8F0; padding: 4px 12px; border-radius: 8px;">
+			<span style="font-size: 0.72rem; font-weight: 600; color: #64748B; background: #F8FAFC; border: 1px solid #E2E8F0; padding: 3px 10px; border-radius: 7px;">
 				Periode: {{ $startDate }} s/d {{ $endDate }}
 			</span>
 		</div>
 
-		<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;">
+		<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;">
 			<!-- Cash In -->
-			<div style="background: #FAF8F5; border: 1px solid rgba(226, 232, 240, 0.95); border-radius: 14px; padding: 18px 20px;">
+			<div style="background: #FAF8F5; border: 1px solid rgba(226, 232, 240, 0.95); border-radius: 10px; padding: 15px 16px;">
 				<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-					<p style="font-size: 0.72rem; font-weight: 600; text-transform: uppercase; color: #64748B; margin: 0; letter-spacing: 0.04em;">Cash In (Pemasukan)</p>
-					<span style="width: 8px; height: 8px; border-radius: 50%; background: #10B981;"></span>
+					<p style="font-size: 0.7rem; font-weight: 600; text-transform: uppercase; color: #64748B; margin: 0; letter-spacing: 0.04em;">Cash In (Pemasukan)</p>
+					<span style="width: 7px; height: 7px; border-radius: 50%; background: #10B981;"></span>
 				</div>
-				<p style="font-size: 1.45rem; font-weight: 800; color: #059669; margin: 0;">
-					<span style="font-size: 0.9rem; font-weight: 600;">Rp</span> {{ number_format($cashIn, 0, ',', '.') }}
+				<p style="font-size: 1.3rem; font-weight: 800; color: #059669; margin: 0;">
+					<span style="font-size: 0.85rem; font-weight: 600;">Rp</span> {{ number_format($cashIn, 0, ',', '.') }}
 				</p>
-				<p style="font-size: 0.75rem; color: #64748B; margin: 6px 0 0 0;">Total Penjualan Selesai</p>
+				<p style="font-size: 0.72rem; color: #64748B; margin: 6px 0 0 0;">Total Penjualan Selesai</p>
 			</div>
 
 			<!-- Cash Out -->
-			<div style="background: #FAF8F5; border: 1px solid rgba(226, 232, 240, 0.95); border-radius: 14px; padding: 18px 20px;">
+			<div style="background: #FAF8F5; border: 1px solid rgba(226, 232, 240, 0.95); border-radius: 10px; padding: 15px 16px;">
 				<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-					<p style="font-size: 0.72rem; font-weight: 600; text-transform: uppercase; color: #64748B; margin: 0; letter-spacing: 0.04em;">Cash Out (Pengeluaran)</p>
-					<span style="width: 8px; height: 8px; border-radius: 50%; background: #EF4444;"></span>
+					<p style="font-size: 0.7rem; font-weight: 600; text-transform: uppercase; color: #64748B; margin: 0; letter-spacing: 0.04em;">Cash Out (Pengeluaran)</p>
+					<span style="width: 7px; height: 7px; border-radius: 50%; background: #EF4444;"></span>
 				</div>
-				<p style="font-size: 1.45rem; font-weight: 800; color: #EF4444; margin: 0;">
-					<span style="font-size: 0.9rem; font-weight: 600;">Rp</span> {{ number_format($cashOut, 0, ',', '.') }}
+				<p style="font-size: 1.3rem; font-weight: 800; color: #EF4444; margin: 0;">
+					<span style="font-size: 0.85rem; font-weight: 600;">Rp</span> {{ number_format($cashOut, 0, ',', '.') }}
 				</p>
-				<p style="font-size: 0.75rem; color: #64748B; margin: 6px 0 0 0;">Total Beban Operasional</p>
+				<p style="font-size: 0.72rem; color: #64748B; margin: 6px 0 0 0;">Total Beban Operasional</p>
 			</div>
 
 			<!-- Free Cash Flow -->
-			<div style="background: #FAF8F5; border: 1px solid rgba(226, 232, 240, 0.95); border-radius: 14px; padding: 18px 20px;">
+			<div style="background: #FAF8F5; border: 1px solid rgba(226, 232, 240, 0.95); border-radius: 10px; padding: 15px 16px;">
 				<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-					<p style="font-size: 0.72rem; font-weight: 600; text-transform: uppercase; color: #64748B; margin: 0; letter-spacing: 0.04em;">Free Cash Flow</p>
-					<span style="width: 8px; height: 8px; border-radius: 50%; background: {{ $freeCashFlow >= 0 ? '#C5A059' : '#EF4444' }};"></span>
+					<p style="font-size: 0.7rem; font-weight: 600; text-transform: uppercase; color: #64748B; margin: 0; letter-spacing: 0.04em;">Free Cash Flow</p>
+					<span style="width: 7px; height: 7px; border-radius: 50%; background: {{ $freeCashFlow >= 0 ? '#C5A059' : '#EF4444' }};"></span>
 				</div>
-				<p style="font-size: 1.45rem; font-weight: 800; color: {{ $freeCashFlow >= 0 ? '#0F223D' : '#EF4444' }}; margin: 0;">
-					<span style="font-size: 0.9rem; font-weight: 600; color: #C5A059;">Rp</span> {{ number_format($freeCashFlow, 0, ',', '.') }}
+				<p style="font-size: 1.3rem; font-weight: 800; color: {{ $freeCashFlow >= 0 ? '#0F223D' : '#EF4444' }}; margin: 0;">
+					<span style="font-size: 0.85rem; font-weight: 600; color: #C5A059;">Rp</span> {{ number_format($freeCashFlow, 0, ',', '.') }}
 				</p>
-				<p style="font-size: 0.75rem; color: #64748B; margin: 6px 0 0 0;">Selisih Bersih (Cash In - Cash Out)</p>
+				<p style="font-size: 0.72rem; color: #64748B; margin: 6px 0 0 0;">Selisih Bersih (Cash In - Cash Out)</p>
 			</div>
 		</div>
 	</div>

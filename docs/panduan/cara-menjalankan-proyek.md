@@ -1,6 +1,6 @@
 # Cara Menjalankan Proyek Aksara
 
-Panduan ini menjelaskan cara menyiapkan dan menjalankan Aksara secara lokal di Windows menggunakan PowerShell. Aksara adalah aplikasi Laravel dengan aset frontend yang dikelola oleh Vite.
+Panduan ini menjelaskan cara menyiapkan dan menjalankan Aksara secara lokal di Windows menggunakan PowerShell. Aksara adalah aplikasi Laravel yang halaman aktifnya menggunakan Blade Template Engine, CSS native, dan aset ringan berbasis CDN — sehingga **tidak bergantung pada Vite dev server untuk penggunaan sehari-hari**.
 
 ## Prasyarat
 
@@ -37,10 +37,10 @@ Jika proyek sudah ada di komputer, buka PowerShell pada folder utama proyek.
 
 ```powershell
 composer install
-npm ci
 ```
 
-Gunakan `npm install` jika instalasi `npm ci` tidak dapat dilakukan karena `package-lock.json` tidak tersedia atau berubah.
+> **Apakah perlu `npm install` / `npm run dev`?**  
+> **Tidak wajib.** Seluruh halaman aktif Aksara (Landing Page, Auth, Dashboard Superadmin, Dashboard Owner/Kasir, POS, Laporan, dan Data Master) menggunakan Blade, CSS native, serta CDN sehingga langsung berjalan tanpa proses Vite. Dependensi Node/NPM (`npm ci`) hanya diperlukan jika Anda ingin memodifikasi aset Vite bawaan Laravel (`resources/css/app.css` / `resources/js/app.js` pada `welcome.blade.php`).
 
 ### 2. Buat konfigurasi lokal
 
@@ -88,25 +88,19 @@ Seeder membuat satu pengguna uji. Hindari memakai data uji untuk penggunaan prod
 
 ### 4. Jalankan aplikasi
 
-Buka dua jendela PowerShell pada folder proyek.
-
-Di jendela pertama, jalankan server Laravel:
+Buka satu jendela PowerShell pada folder proyek, lalu jalankan server Laravel:
 
 ```powershell
 php artisan serve
 ```
 
-Di jendela kedua, jalankan Vite untuk membangun aset selama pengembangan:
+> **Catatan tentang `npm run dev`:** Anda **tidak perlu** menjalankan `npm run dev` di jendela terminal terpisah. Aplikasi sudah langsung berjalan penuh cukup dengan `php artisan serve`.
 
-```powershell
-npm run dev
-```
-
-Buka alamat yang ditampilkan oleh Artisan, biasanya <http://127.0.0.1:8000>. Biarkan kedua proses tetap berjalan selama menggunakan aplikasi; hentikan dengan `Ctrl+C`.
+Buka alamat **`http://127.0.0.1:8000`** di browser (disarankan memakai `127.0.0.1`, bukan `localhost`, agar tidak terkena *delay* resolusi IPv6 Windows ~1 detik). Biarkan proses tetap berjalan selama menggunakan aplikasi; hentikan dengan `Ctrl+C`.
 
 ## Perintah tambahan
 
-Bangun aset frontend untuk penggunaan tanpa Vite development server:
+Jika sewaktu-waktu Anda membutuhkan build statis Vite (`resources/css/app.css` / `resources/js/app.js`):
 
 ```powershell
 npm run build

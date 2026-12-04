@@ -441,9 +441,9 @@
 				display: inline-flex !important;
 				align-items: center !important;
 				justify-content: center !important;
-				width: 36px !important;
-				height: 36px !important;
-				border-radius: 10px !important;
+				width: 32px !important;
+				height: 32px !important;
+				border-radius: 8px !important;
 				background: transparent !important;
 				border: none !important;
 				box-shadow: none !important;
@@ -463,8 +463,8 @@
 			}
 
 			.hz-btn-back svg, .hz-btn-back i {
-				width: 22px !important;
-				height: 22px !important;
+				width: 18px !important;
+				height: 18px !important;
 				color: inherit !important;
 				transition: transform 0.15s ease !important;
 			}
@@ -491,10 +491,10 @@
 
 			.hz-card {
 				background: #FFFFFF;
-				border-radius: 18px;
+				border-radius: 14px;
 				border: 1px solid rgba(226, 232, 240, 0.95);
-				padding: 22px 24px;
-				box-shadow: 0 4px 16px -2px rgba(15, 34, 61, 0.04);
+				padding: 18px 20px;
+				box-shadow: 0 2px 10px -2px rgba(15, 34, 61, 0.04);
 				transition: border-color 0.2s ease, box-shadow 0.2s ease;
 			}
 
@@ -505,7 +505,7 @@
 
 			.hz-card-title {
 				font-family: 'Geist', 'Geist Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
-				font-size: 1.25rem;
+				font-size: 1.1rem;
 				font-weight: 600;
 				color: #0F223D;
 				margin: 0;
@@ -513,7 +513,7 @@
 			}
 
 			.hz-card-sub {
-				font-size: 0.8rem;
+				font-size: 0.78rem;
 				color: #64748B;
 				margin: 0;
 			}
@@ -523,17 +523,81 @@
 				background: #0F223D !important;
 				color: #FFFFFF !important;
 				border: none !important;
-				border-radius: 10px !important;
-				padding: 9px 18px !important;
+				border-radius: 8px !important;
+				padding: 7px 14px !important;
 				font-weight: 600 !important;
-				font-size: 0.85rem !important;
+				font-size: 0.8rem !important;
 				display: inline-flex !important;
 				align-items: center !important;
 				gap: 6px !important;
 				text-decoration: none !important;
-				box-shadow: 0 2px 6px rgba(15, 34, 61, 0.15) !important;
+				box-shadow: 0 1px 4px rgba(15, 34, 61, 0.14) !important;
 				cursor: pointer !important;
 				transition: all 0.15s ease !important;
+			}
+
+			.hz-btn svg, .hz-btn i,
+			.hz-btn-primary svg, .hz-btn-primary i {
+				width: 14px !important;
+				height: 14px !important;
+				flex-shrink: 0 !important;
+			}
+
+			/* Global Compact Icon Utilities & Filter Active Badge (Tailwind-safe in Horizon) */
+			.w-2 { width: 7px !important; }
+			.h-2 { height: 7px !important; }
+			.w-3\.5 { width: 13px !important; }
+			.h-3\.5 { height: 13px !important; }
+			.w-4 { width: 14px !important; }
+			.h-4 { height: 14px !important; }
+			.w-5 { width: 17px !important; }
+			.h-5 { height: 17px !important; }
+
+			.actions-dropdown svg,
+			.hz-more-menu svg,
+			.hz-dropdown svg {
+				width: 14px !important;
+				height: 14px !important;
+				flex-shrink: 0 !important;
+			}
+
+			.hz-filter-badge {
+				display: inline-flex;
+				align-items: center;
+				gap: 7px;
+				padding: 4px 10px;
+				background: #EFF6FF;
+				border: 1px solid #BFDBFE;
+				border-radius: 9999px;
+				font-size: 0.72rem;
+				font-weight: 500;
+				color: #1E40AF;
+				font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
+			}
+
+			.hz-filter-badge-dot {
+				width: 7px;
+				height: 7px;
+				border-radius: 9999px;
+				background: #2563EB;
+				display: inline-block;
+				flex-shrink: 0;
+				animation: hzPulse 1.8s infinite;
+			}
+
+			.btn-filter-dot {
+				width: 6px;
+				height: 6px;
+				border-radius: 9999px;
+				background: #FCD34D;
+				display: inline-block;
+				margin-left: 2px;
+				flex-shrink: 0;
+			}
+
+			@keyframes hzPulse {
+				0%, 100% { opacity: 1; }
+				50% { opacity: 0.45; }
 			}
 
 			.hz-btn:hover, .hz-btn-primary:hover {

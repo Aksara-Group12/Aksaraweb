@@ -1,7 +1,7 @@
 # 📜 AI AGENT CODING & COLLABORATION RULES — AKSARA WEB
 **Dokumen Panduan & Aturan Resmi untuk AI Coding Assistant (Antigravity, Devin, Cursor, Claude, Copilot, dll.)**  
-*Versi:* 1.0  
-*Terakhir Diperbarui:* 01 November 2026  
+*Versi:* 1.1  
+*Terakhir Diperbarui:* 04 Desember 2026  
 
 ---
 
@@ -100,7 +100,27 @@ Pahami skema terkini berikut agar tidak membuat kode yang memanggil tabel/kolom 
 
 ---
 
-## ✅ 5. Quality Gate: Prosedur Verifikasi Sebelum Menyelesaikan Tugas
+## ⚡ 5. Standar Optimasi Kecepatan & Performa (*Performance Rules*)
+Aksara Web dirancang agar tetap **instan saat diakses maupun berpindah halaman**. Setiap AI Agent **WAJIB menjaga dan menerapkan standar optimasi berikut** (referensi lengkap: `docs/panduan/PANDUAN_OPTIMASI_KECEPATAN_LOADING.md`):
+
+### A. Frontend & Asset Loading (Anti Render-Blocking)
+- **DILARANG menggunakan `@import url(...)` di dalam `<style>` CSS** untuk Google Fonts karena memblokir proses render (*white blank screen*). Selalu muat font melalui tag `<link>` di `<head>` dengan `preconnect` (`fonts.googleapis.com` & `fonts.gstatic.com`) dan parameter `&display=swap`.
+- **Gunakan CDN Cepat & Atribut `defer`:** Untuk library ringan (seperti Lucide Icons), gunakan CDN **jsDelivr** dengan versi terkunci (contoh: `https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js`) dan sertakan atribut `defer` agar tidak menahan rendering HTML. **Hindari** `unpkg@latest` karena tidak optimal di edge lokal dan memicu HTTP 302 redirect.
+- **Pertahankan Arsitektur Ringan:** Gunakan Blade + Vanilla JS + CSS native. Hindari menambahkan dependensi/bundle JS eksternal berukuran besar yang memicu overhead build atau *hydration* saat navigasi halaman.
+- **Jaga Scroll Restoration Sidebar:** Jangan hapus script pemulihan scroll berbasis `sessionStorage` (`hz_sidebar_scroll`) pada `resources/views/component/sidebar.blade.php` agar perpindahan menu tetap mulus tanpa berkedip (*flicker*).
+
+### B. Backend, Query Database & Komponen Global
+- **Komponen Global Bebas Query Redundan:** **DILARANG** menaruh query database yang berat, berulang, atau tidak terpakai di dalam komponen layout global yang dirender di setiap halaman (seperti `resources/views/component/header.blade.php` dan `sidebar.blade.php`).
+- **Wajib Eager Loading (Cegah N+1 Query):** Saat mengambil data berelasi untuk tabel, dashboard, atau laporan di Controller, selalu gunakan `with(...)` agar tidak terjadi query berulang di dalam loop Blade.
+
+### C. Environment, Caching & Akses Lokal (Windows)
+- **Akses URL Lokal via `127.0.0.1`:** Selalu arahkan pengujian dan akses lokal ke `http://127.0.0.1:8000` (bukan `http://localhost:8000`) untuk memangkas *delay* timeout resolusi DNS IPv6 (`::1`) di Windows (~1 detik per klik).
+- **Laravel Optimization Cache:** Saat menguji performa penuh atau deployment, gunakan `php artisan config:cache`, `php artisan route:cache`, dan `php artisan view:cache` (serta `php artisan optimize:clear` setelah mengubah `.env` atau `routes/web.php`).
+- **PHP OPcache:** Rekomendasikan pengaktifan ekstensi `opcache` di `php.ini` (`opcache.enable=1`, `opcache.enable_cli=1`) untuk eksekusi PHP langsung dari RAM.
+
+---
+
+## ✅ 6. Quality Gate: Prosedur Verifikasi Sebelum Menyelesaikan Tugas
 Sebelum memberitahu user bahwa tugas telah selesai, AI agent **WAJIB menjalankan langkah verifikasi berikut**:
 
 1. **Verifikasi Sintaks Blade & View Cache:**
@@ -118,7 +138,7 @@ Sebelum memberitahu user bahwa tugas telah selesai, AI agent **WAJIB menjalankan
 
 ---
 
-## 💬 6. Gaya Komunikasi dengan Pengguna
+## 💬 7. Gaya Komunikasi dengan Pengguna
 - **Bahasa:** Selalu gunakan Bahasa Indonesia yang ramah, sopan, santai/semi-formal, dan solutif.
 - **Transparansi:** Jelaskan ringkasan perubahan teknis dengan bahasa yang mudah dipahami.
 - **File Link:** Selalu sertakan link ke file yang dimodifikasi menggunakan format `file:///path/to/file`.

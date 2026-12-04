@@ -659,29 +659,31 @@
 			}
 
 			.hz-btn-excel {
-				background: #ECFDF5 !important;
-				color: #065F46 !important;
-				border: 1px solid #A7F3D0 !important;
-				box-shadow: 0 1px 2px rgba(6, 95, 70, 0.05) !important;
+				background: #16A34A !important;
+				color: #FFFFFF !important;
+				border: 1px solid #16A34A !important;
+				box-shadow: 0 1px 3px rgba(22, 163, 74, 0.22) !important;
 			}
 
 			.hz-btn-excel:hover {
-				background: #D1FAE5 !important;
-				border-color: #6EE7B7 !important;
-				color: #064E3B !important;
+				background: #15803D !important;
+				border-color: #15803D !important;
+				color: #FFFFFF !important;
+				box-shadow: 0 2px 6px rgba(21, 128, 61, 0.28) !important;
 			}
 
 			.hz-btn-pdf {
-				background: #FEF2F2 !important;
-				color: #991B1B !important;
-				border: 1px solid #FECACA !important;
-				box-shadow: 0 1px 2px rgba(153, 27, 27, 0.05) !important;
+				background: #DC2626 !important;
+				color: #FFFFFF !important;
+				border: 1px solid #DC2626 !important;
+				box-shadow: 0 1px 3px rgba(220, 38, 38, 0.22) !important;
 			}
 
 			.hz-btn-pdf:hover {
-				background: #FEE2E2 !important;
-				border-color: #FCA5A5 !important;
-				color: #7F1D1D !important;
+				background: #B91C1C !important;
+				border-color: #B91C1C !important;
+				color: #FFFFFF !important;
+				box-shadow: 0 2px 6px rgba(185, 28, 28, 0.28) !important;
 			}
 
 			.hz-btn-danger {
@@ -706,7 +708,7 @@
 			.filter-form select {
 				border-radius: 7px !important;
 				border: 1px solid #E4E4E7 !important;
-				background: #FFFFFF !important;
+				background-color: #FFFFFF !important;
 				color: #09090B !important;
 				font-size: 0.78rem !important;
 				line-height: 1.25 !important;
@@ -714,6 +716,31 @@
 				outline: none !important;
 				box-shadow: 0 1px 2px rgba(15, 34, 61, 0.03) !important;
 				font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+			}
+
+			/* Global Clean Select Dropdown Chevron */
+			select,
+			.hz-toolbar select,
+			.hz-top-actions select,
+			.filter-form select,
+			.filter-select,
+			.select-filter,
+			.per-page-select,
+			.form-select {
+				-webkit-appearance: none !important;
+				-moz-appearance: none !important;
+				appearance: none !important;
+				background-color: #FFFFFF;
+				background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
+				background-repeat: no-repeat !important;
+				background-position: right 10px center !important;
+				background-size: 13px 13px !important;
+				padding-right: 30px !important;
+				cursor: pointer;
+			}
+
+			select::-ms-expand {
+				display: none;
 			}
 
 			.search-input-wrap,

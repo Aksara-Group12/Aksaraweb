@@ -63,9 +63,11 @@
 					<table style="width: 100%; border-collapse: collapse; font-size: 0.95rem;">
 						<thead>
 							<tr style="border-bottom: 1px solid #E2E8F0; background: #F8FAFC; color: #475569; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em;">
-								<th style="padding:14px 12px; text-align:center; width:36px;">
-									<input type="checkbox" id="keluar-select-all" style="cursor:pointer;">
-								</th>
+								@if($transaksi->count() > 0)
+									<th style="padding:14px 12px; text-align:center; width:36px;">
+										<input type="checkbox" id="keluar-select-all" style="cursor:pointer;">
+									</th>
+								@endif
 								<th style="text-align:left; padding:14px 12px; font-weight: 600;">Tanggal</th>
 								<th style="text-align:left; padding:14px 12px; font-weight: 600;">No. Invoice</th>
 								@if(!session()->has('admin_id'))
@@ -140,7 +142,7 @@
 							</tr>
 						@empty
 							<tr>
-								<td colspan="6" style="padding:18px 10px; text-align:center; color:#9ca3af;">Belum ada transaksi keluar.</td>
+								<td colspan="{{ !session()->has('admin_id') ? 8 : 7 }}" style="padding: 36px 12px; text-align: center; color: #94A3B8; font-size: 0.85rem;">Belum ada transaksi keluar.</td>
 							</tr>
 						@endforelse
 					</tbody>

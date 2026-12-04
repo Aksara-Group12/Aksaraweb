@@ -550,7 +550,7 @@
 				font-weight: 600 !important;
 				font-size: 0.78rem !important;
 				line-height: 1.25 !important;
-				display: inline-flex !important;
+				display: inline-flex;
 				align-items: center !important;
 				justify-content: center !important;
 				gap: 6px !important;

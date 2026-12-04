@@ -609,20 +609,22 @@
 <div class="user-table-card">
     <div class="table-top-bar">
         <h3 class="table-title">Daftar Pengguna</h3>
-        <div class="bulk-action-bar">
-            <button type="button" onclick="selectAllUsers()" class="btn-bulk-secondary" title="Pilih semua baris pengguna">
-                <i data-lucide="check-square" style="width: 14px; height: 14px;"></i>
-                <span>Pilih Semua</span>
-            </button>
-            <button type="button" onclick="clearSelectUsers()" class="btn-bulk-secondary" title="Batalkan seluruh pilihan">
-                <i data-lucide="square" style="width: 14px; height: 14px;"></i>
-                <span>Batal Pilih</span>
-            </button>
-            <button type="button" onclick="triggerBulkDelete()" class="btn-bulk-delete" id="btnBulkDeleteUsers">
-                <i data-lucide="trash-2" style="width: 14px; height: 14px;"></i>
-                <span id="bulkDeleteUsersLabel">Hapus Terpilih</span>
-            </button>
-        </div>
+        @if($users->count() > 0)
+            <div class="bulk-action-bar">
+                <button type="button" onclick="selectAllUsers()" class="btn-bulk-secondary" title="Pilih semua baris pengguna">
+                    <i data-lucide="check-square" style="width: 14px; height: 14px;"></i>
+                    <span>Pilih Semua</span>
+                </button>
+                <button type="button" onclick="clearSelectUsers()" class="btn-bulk-secondary" title="Batalkan seluruh pilihan">
+                    <i data-lucide="square" style="width: 14px; height: 14px;"></i>
+                    <span>Batal Pilih</span>
+                </button>
+                <button type="button" onclick="triggerBulkDelete()" class="btn-bulk-delete" id="btnBulkDeleteUsers">
+                    <i data-lucide="trash-2" style="width: 14px; height: 14px;"></i>
+                    <span id="bulkDeleteUsersLabel">Hapus Terpilih</span>
+                </button>
+            </div>
+        @endif
     </div>
 
     <div style="overflow-x: auto;">
@@ -631,9 +633,11 @@
             <table class="custom-table">
                 <thead>
                     <tr>
-                        <th style="text-align: center; width: 44px;">
-                            <input type="checkbox" id="selectAllCheckbox" onchange="toggleSelectAllFromCheckbox(this)" style="cursor: pointer; accent-color: #0F223D;" title="Centang Semua">
-                        </th>
+                        @if($users->count() > 0)
+                            <th style="text-align: center; width: 44px;">
+                                <input type="checkbox" id="selectAllCheckbox" onchange="toggleSelectAllFromCheckbox(this)" style="cursor: pointer; accent-color: #0F223D;" title="Centang Semua">
+                            </th>
+                        @endif
                         <th style="text-align: left;">Nama & Email Pengguna</th>
                         <th style="text-align: center; width: 140px;">Status Akun</th>
                         <th style="text-align: center; width: 230px;">Tindakan</th>
@@ -704,7 +708,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="4" style="padding: 32px 14px; text-align: center; color: #94A3B8;">
+                            <td colspan="3" style="padding: 32px 14px; text-align: center; color: #94A3B8;">
                                 <i data-lucide="user-x" style="width: 32px; height: 32px; margin: 0 auto 8px; color: #CBD5E1; display: block;"></i>
                                 <span style="font-size: 0.9rem;">Belum ada akun merchant pengguna terdaftar.</span>
                             </td>

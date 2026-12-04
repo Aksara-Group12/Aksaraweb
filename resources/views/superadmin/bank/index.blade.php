@@ -407,20 +407,22 @@
 <div class="bank-table-card">
     <div class="table-top-bar">
         <h3 class="table-title">Daftar Rekening Bank</h3>
-        <div class="bulk-action-bar">
-            <button type="button" onclick="selectAllBanks()" class="btn-bulk-secondary" title="Pilih semua baris bank">
-                <i data-lucide="check-square" style="width: 14px; height: 14px;"></i>
-                <span>Pilih Semua</span>
-            </button>
-            <button type="button" onclick="clearSelectBanks()" class="btn-bulk-secondary" title="Batalkan seluruh pilihan">
-                <i data-lucide="square" style="width: 14px; height: 14px;"></i>
-                <span>Batal Pilih</span>
-            </button>
-            <button type="button" onclick="triggerBulkDelete()" class="btn-bulk-delete" id="btnBulkDelete">
-                <i data-lucide="trash-2" style="width: 14px; height: 14px;"></i>
-                <span id="bulkDeleteLabel">Hapus Terpilih</span>
-            </button>
-        </div>
+        @if($banks->count() > 0)
+            <div class="bulk-action-bar">
+                <button type="button" onclick="selectAllBanks()" class="btn-bulk-secondary" title="Pilih semua baris bank">
+                    <i data-lucide="check-square" style="width: 14px; height: 14px;"></i>
+                    <span>Pilih Semua</span>
+                </button>
+                <button type="button" onclick="clearSelectBanks()" class="btn-bulk-secondary" title="Batalkan seluruh pilihan">
+                    <i data-lucide="square" style="width: 14px; height: 14px;"></i>
+                    <span>Batal Pilih</span>
+                </button>
+                <button type="button" onclick="triggerBulkDelete()" class="btn-bulk-delete" id="btnBulkDelete">
+                    <i data-lucide="trash-2" style="width: 14px; height: 14px;"></i>
+                    <span id="bulkDeleteLabel">Hapus Terpilih</span>
+                </button>
+            </div>
+        @endif
     </div>
 
     <div style="overflow-x: auto;">
@@ -429,9 +431,11 @@
             <table class="custom-table">
                 <thead>
                     <tr>
-                        <th style="text-align: center; width: 44px;">
-                            <input type="checkbox" id="selectAllCheckbox" onchange="toggleSelectAllFromCheckbox(this)" style="cursor: pointer; accent-color: #0F223D;" title="Centang Semua">
-                        </th>
+                        @if($banks->count() > 0)
+                            <th style="text-align: center; width: 44px;">
+                                <input type="checkbox" id="selectAllCheckbox" onchange="toggleSelectAllFromCheckbox(this)" style="cursor: pointer; accent-color: #0F223D;" title="Centang Semua">
+                            </th>
+                        @endif
                         <th style="text-align: left;">Nama Bank</th>
                         <th style="text-align: left;">Nama Pemilik Rekening</th>
                         <th style="text-align: left;">Nomor Rekening</th>
@@ -468,7 +472,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" style="text-align: center; padding: 36px 14px; color: #94A3B8;">
+                            <td colspan="4" style="text-align: center; padding: 36px 14px; color: #94A3B8;">
                                 <i data-lucide="credit-card" style="width: 32px; height: 32px; margin: 0 auto 8px; color: #CBD5E1; display: block;"></i>
                                 <span style="font-size: 0.9rem;">Belum ada rekening bank yang tersimpan.</span>
                             </td>

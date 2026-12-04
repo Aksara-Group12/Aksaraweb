@@ -123,9 +123,12 @@
 						</div>
 					@endif
 				@else
-					<div style="padding: 40px; text-align: center; color: #64748b;">
-						<p style="margin-bottom: 12px;">Belum ada pengeluaran tercatat.</p>
-						<a href="{{ route('pengeluaran.create') }}" class="hz-btn-primary" style="display: inline-block; text-decoration: none; padding: 10px 16px; border-radius: 10px;">Catat Pengeluaran Pertama</a>
+					<div style="padding: 36px 12px; text-align: center; color: #64748b;">
+						<p style="margin-bottom: 12px; font-size: 0.85rem;">Belum ada pengeluaran tercatat.</p>
+						<a href="{{ route('pengeluaran.create') }}" class="hz-btn hz-btn-primary">
+							<i data-lucide="plus"></i>
+							<span>Catat Pengeluaran Pertama</span>
+						</a>
 					</div>
 				@endif
 			</div>

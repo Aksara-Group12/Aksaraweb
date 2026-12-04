@@ -143,7 +143,7 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="6" style="padding: 40px 10px; text-align: center; color: #64748b;">
+                                    <td colspan="{{ !session()->has('admin_id') ? 7 : 6 }}" style="padding: 40px 10px; text-align: center; color: #64748b;">
                                         Belum ada admin.
                                     </td>
                                 </tr>

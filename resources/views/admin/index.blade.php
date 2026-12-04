@@ -4,35 +4,42 @@
 @section('page_subtitle', 'Kelola daftar admin toko dan hak akses pengguna.')
 
 @section('content')
-<div class="hz-top-row" style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 20px; flex-wrap:wrap; gap:12px;">
-    <div class="hz-top-actions" style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; width:100%; justify-content:space-between;">
-        <form method="GET" action="{{ route('admin.index') }}" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nama, email, atau phone" style="border-radius:10px; border:1px solid #CBD5E1; background:#FFFFFF; padding:8px 12px; font-size:0.85rem; color:#0F223D; min-width:220px; outline:none;">
-            <select name="status" style="border-radius:10px; border:1px solid #CBD5E1; background:#FFFFFF; padding:8px 12px; font-size:0.85rem; color:#0F223D; outline:none;">
-                <option value="">Semua Status</option>
-                <option value="active" {{ request('status') === 'active' ? 'selected' : '' }}>Active</option>
-                <option value="inactive" {{ request('status') === 'inactive' ? 'selected' : '' }}>Inactive</option>
-            </select>
-            <select name="deleted" style="border-radius:10px; border:1px solid #CBD5E1; background:#FFFFFF; padding:8px 12px; font-size:0.85rem; color:#0F223D; outline:none;">
-                <option value="">Aktif</option>
-                <option value="only" {{ request('deleted') === 'only' ? 'selected' : '' }}>Dihapus</option>
-            </select>
-            <select name="per_page" onchange="this.form.submit()" style="border-radius:10px; border:1px solid #CBD5E1; background:#FFFFFF; padding:8px 12px; font-size:0.85rem; color:#0F223D; outline:none;">
-                <option value="10" {{ request('per_page', 10) == 10 ? 'selected' : '' }}>10</option>
-                <option value="25" {{ request('per_page', 10) == 25 ? 'selected' : '' }}>25</option>
-                <option value="50" {{ request('per_page', 10) == 50 ? 'selected' : '' }}>50</option>
-            </select>
-            <button type="submit" style="border-radius:10px; border:none; background:#0F223D; color:#FFFFFF; padding:8px 16px; font-size:0.85rem; font-weight:600; cursor:pointer; box-shadow:0 2px 6px rgba(15,34,61,0.15);">
-                Filter
-            </button>
-        </form>
-        <form id="admin-bulk-delete-form" onsubmit="return false;">
-            <button type="button" id="admin-bulk-delete-btn" style="display:none; border-radius:10px; border:none; background:#dc2626; color:#ffffff; padding:8px 14px; font-size:0.85rem; font-weight:600; cursor:pointer;">
-                Hapus terpilih
+<div class="hz-toolbar">
+    <form method="GET" action="{{ route('admin.index') }}" class="hz-toolbar-left">
+        <div class="hz-search-wrap">
+            <i data-lucide="search"></i>
+            <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nama, email, atau phone..." style="min-width: 230px;">
+        </div>
+        <select name="status">
+            <option value="">Semua Status</option>
+            <option value="active" {{ request('status') === 'active' ? 'selected' : '' }}>Active</option>
+            <option value="inactive" {{ request('status') === 'inactive' ? 'selected' : '' }}>Inactive</option>
+        </select>
+        <select name="deleted">
+            <option value="">Aktif</option>
+            <option value="only" {{ request('deleted') === 'only' ? 'selected' : '' }}>Dihapus</option>
+        </select>
+        <select name="per_page" onchange="this.form.submit()">
+            <option value="10" {{ request('per_page', 10) == 10 ? 'selected' : '' }}>10 / hal</option>
+            <option value="25" {{ request('per_page', 10) == 25 ? 'selected' : '' }}>25 / hal</option>
+            <option value="50" {{ request('per_page', 10) == 50 ? 'selected' : '' }}>50 / hal</option>
+        </select>
+        <button type="submit" class="hz-btn hz-btn-primary">
+            <i data-lucide="search"></i>
+            <span>Cari</span>
+        </button>
+    </form>
+
+    <div class="hz-toolbar-right">
+        <form id="admin-bulk-delete-form" onsubmit="return false;" style="margin: 0;">
+            <button type="button" id="admin-bulk-delete-btn" class="hz-btn hz-btn-danger" style="display:none;">
+                <i data-lucide="trash-2"></i>
+                <span>Hapus Terpilih</span>
             </button>
         </form>
         @if(!session()->has('admin_id'))
-            <a href="{{ route('admin.create') }}" class="hz-btn-primary" style="text-decoration:none; display:inline-flex; align-items:center; padding:9px 18px; gap:8px;">
+            <a href="{{ route('admin.create') }}" class="hz-btn hz-btn-primary">
+                <i data-lucide="plus"></i>
                 <span>Tambah Admin</span>
             </a>
         @endif

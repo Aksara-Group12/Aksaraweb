@@ -4,32 +4,36 @@
 @section('page_subtitle', 'Daftar biaya dan pengeluaran operasional.')
 
 @section('content')
-	<div class="hz-top-row" style="display:flex; justify-content:flex-end; align-items:center; margin-bottom: 20px;">
-		<div class="hz-top-actions" style="display:flex; align-items:center; gap:10px;">
-			<form method="GET" action="{{ route('pengeluaran.index') }}" style="display:flex; align-items:center; gap:6px;">
-				<input type="text" name="search" value="{{ request('search') }}" placeholder="Cari kategori / keterangan" style="border-radius:999px; border:1px solid rgba(59,130,246,0.3); background:rgba(255,255,255,0.9); padding:6px 10px; font-size:0.8rem; color:#1e293b; min-width:200px;">
-				<select name="per_page" onchange="this.form.submit()" style="border-radius:999px; border:1px solid rgba(59,130,246,0.3); background:rgba(255,255,255,0.9); padding:6px 8px; font-size:0.8rem; color:#1e293b;">
-					<option value="10" {{ request('per_page', 20) == 10 ? 'selected' : '' }}>10</option>
-					<option value="20" {{ request('per_page', 20) == 20 ? 'selected' : '' }}>20</option>
-					<option value="50" {{ request('per_page', 20) == 50 ? 'selected' : '' }}>50</option>
-				</select>
-			</form>
-			<a href="{{ route('pengeluaran.export.excel', request()->only('search')) }}" style="border-radius:999px; border:1px solid rgba(59,130,246,0.3); background:rgba(255,255,255,0.9); color:#1e293b; padding:6px 10px; font-size:0.8rem; text-decoration:none;">
-				Export Excel
+	<div class="hz-toolbar">
+		<form method="GET" action="{{ route('pengeluaran.index') }}" class="hz-toolbar-left">
+			<div class="hz-search-wrap">
+				<i data-lucide="search"></i>
+				<input type="text" name="search" value="{{ request('search') }}" placeholder="Cari kategori / keterangan..." style="min-width: 240px;">
+			</div>
+			<select name="per_page" onchange="this.form.submit()">
+				<option value="10" {{ request('per_page', 20) == 10 ? 'selected' : '' }}>10 / hal</option>
+				<option value="20" {{ request('per_page', 20) == 20 ? 'selected' : '' }}>20 / hal</option>
+				<option value="50" {{ request('per_page', 20) == 50 ? 'selected' : '' }}>50 / hal</option>
+			</select>
+		</form>
+
+		<div class="hz-toolbar-right">
+			<a href="{{ route('pengeluaran.export.excel', request()->only('search')) }}" class="hz-btn hz-btn-excel">
+				<i data-lucide="file-spreadsheet"></i>
+				<span>Export Excel</span>
 			</a>
-			<a href="{{ route('pengeluaran.export.pdf', request()->only('search')) }}" style="border-radius:999px; border:1px solid rgba(59,130,246,0.3); background:rgba(255,255,255,0.9); color:#1e293b; padding:6px 10px; font-size:0.8rem; text-decoration:none;">
-				Export PDF
+			<a href="{{ route('pengeluaran.export.pdf', request()->only('search')) }}" class="hz-btn hz-btn-pdf">
+				<i data-lucide="file-text"></i>
+				<span>Export PDF</span>
 			</a>
-			<form id="pengeluaran-bulk-delete-form" onsubmit="return false;">
-				<button type="button" id="pengeluaran-bulk-delete-btn" style="display:none; border-radius:999px; border:none; background:#b91c1c; color:#fee2e2; padding:6px 12px; font-size:0.8rem; font-weight:600; cursor:pointer;">
-					Delete selected
+			<form id="pengeluaran-bulk-delete-form" onsubmit="return false;" style="margin: 0;">
+				<button type="button" id="pengeluaran-bulk-delete-btn" class="hz-btn hz-btn-danger" style="display:none;">
+					<i data-lucide="trash-2"></i>
+					<span>Hapus Terpilih</span>
 				</button>
 			</form>
-			<a href="{{ route('pengeluaran.create') }}" class="hz-btn-primary" style="display: inline-flex; align-items: center; padding: 10px 16px; gap: 8px; text-decoration:none;">
-				<svg width="14" height="14" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-					<path d="M10 4.5V15.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-					<path d="M4.5 10H15.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-				</svg>
+			<a href="{{ route('pengeluaran.create') }}" class="hz-btn hz-btn-primary">
+				<i data-lucide="plus"></i>
 				<span>Catat Pengeluaran</span>
 			</a>
 		</div>

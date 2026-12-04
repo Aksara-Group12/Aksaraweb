@@ -56,36 +56,38 @@
     }
 
     .search-input {
-        border-radius: 10px;
-        border: 1px solid #CBD5E1;
+        border-radius: 7px;
+        border: 1px solid #E4E4E7;
         background: #FFFFFF;
-        padding: 8px 12px 8px 36px !important;
+        padding: 6px 11px 6px 34px !important;
         font-family: inherit;
-        font-size: 0.825rem;
-        color: #0F223D;
-        min-width: 250px;
+        font-size: 0.78rem;
+        line-height: 1.25;
+        color: #09090B;
+        min-width: 245px;
         outline: none;
         transition: all 0.15s ease;
-        box-shadow: 0 1px 2px rgba(15, 34, 61, 0.04);
+        box-shadow: 0 1px 2px rgba(15, 34, 61, 0.03);
     }
 
     .search-input:focus {
-        border-color: #0F223D;
-        box-shadow: 0 0 0 3px rgba(15, 34, 61, 0.08);
+        border-color: #2563EB;
+        box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
     }
 
     .per-page-select {
-        border-radius: 10px;
-        border: 1px solid #CBD5E1;
+        border-radius: 7px;
+        border: 1px solid #E4E4E7;
         background: #FFFFFF;
-        padding: 8px 10px;
+        padding: 6px 10px;
         font-family: inherit;
-        font-size: 0.825rem;
-        color: #0F223D;
+        font-size: 0.78rem;
+        line-height: 1.25;
+        color: #09090B;
         outline: none;
         cursor: pointer;
         transition: all 0.15s ease;
-        box-shadow: 0 1px 2px rgba(15, 34, 61, 0.04);
+        box-shadow: 0 1px 2px rgba(15, 34, 61, 0.03);
     }
 
     .per-page-select:focus {
@@ -539,20 +541,18 @@
     }
 </style>
 
-<div class="hz-top-row" style="display:flex; justify-content:flex-end; align-items:center; margin-bottom: 20px;">
-    <div class="page-actions">
-        <form method="GET" action="{{ route('manajemen-user.index') }}" class="filter-form">
-            <div class="search-input-wrap">
-                <i data-lucide="search"></i>
-                <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nama atau email..." class="search-input">
-            </div>
-            <select name="per_page" onchange="this.form.submit()" class="per-page-select" title="Baris per halaman">
-                <option value="10" {{ request('per_page', 20) == 10 ? 'selected' : '' }}>10 / hal</option>
-                <option value="20" {{ request('per_page', 20) == 20 ? 'selected' : '' }}>20 / hal</option>
-                <option value="50" {{ request('per_page', 20) == 50 ? 'selected' : '' }}>50 / hal</option>
-            </select>
-        </form>
-    </div>
+<div class="hz-toolbar">
+    <form method="GET" action="{{ route('manajemen-user.index') }}" class="hz-toolbar-left">
+        <div class="search-input-wrap">
+            <i data-lucide="search"></i>
+            <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nama atau email..." class="search-input">
+        </div>
+        <select name="per_page" onchange="this.form.submit()" class="per-page-select" title="Baris per halaman">
+            <option value="10" {{ request('per_page', 20) == 10 ? 'selected' : '' }}>10 / hal</option>
+            <option value="20" {{ request('per_page', 20) == 20 ? 'selected' : '' }}>20 / hal</option>
+            <option value="50" {{ request('per_page', 20) == 50 ? 'selected' : '' }}>50 / hal</option>
+        </select>
+    </form>
 </div>
 
 {{-- Notifikasi Pending Subscriptions --}}

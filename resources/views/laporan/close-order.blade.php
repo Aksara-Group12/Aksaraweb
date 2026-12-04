@@ -22,52 +22,48 @@
 	$totalCompletedShifts = \App\Models\CloseOrderShift::where('user_id', $userId)->where('status', 'closed')->count();
 @endphp
 
-<!-- Bar Aksi & KPI Ringkasan Cepat -->
-<div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 18px; flex-wrap: wrap; gap: 14px;">
-	<!-- 3 Mini Summary Badges -->
-	<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; flex: 1; max-width: 600px;">
-		<!-- 1. Total Shift -->
-		<div style="background: #FFFFFF; border: 1px solid rgba(226, 232, 240, 0.95); border-radius: 10px; padding: 12px 15px; box-shadow: 0 2px 6px rgba(15, 34, 61, 0.03);">
-			<p style="font-size: 0.68rem; font-weight: 600; text-transform: uppercase; color: #64748B; margin: 0; letter-spacing: 0.04em;">Total Sesi Shift</p>
-			<p style="font-size: 1.2rem; font-weight: 800; color: #0F223D; margin: 4px 0 0 0; line-height: 1.2;">
-				{{ number_format($totalShiftsCount, 0, ',', '.') }} <span style="font-size: 0.76rem; font-weight: 500; color: #94A3B8;">Sesi</span>
-			</p>
-		</div>
-
-		<!-- 2. Status Shift Aktif -->
-		<div style="background: #FFFFFF; border: 1px solid rgba(226, 232, 240, 0.95); border-radius: 10px; padding: 12px 15px; box-shadow: 0 2px 6px rgba(15, 34, 61, 0.03);">
-			<p style="font-size: 0.68rem; font-weight: 600; text-transform: uppercase; color: #64748B; margin: 0; letter-spacing: 0.04em;">Status Shift Kasir</p>
-			<div style="display: flex; align-items: center; gap: 7px; margin-top: 6px;">
-				@if($activeShift)
-					<span style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #10B981; box-shadow: 0 0 8px #10B981;"></span>
-					<span style="font-size: 0.88rem; font-weight: 700; color: #065F46;">Sedang Aktif</span>
-				@else
-					<span style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #94A3B8;"></span>
-					<span style="font-size: 0.88rem; font-weight: 700; color: #64748B;">Tidak Ada Shift Aktif</span>
-				@endif
-			</div>
-		</div>
-
-		<!-- 3. Total Omset Shift Closed -->
-		<div style="background: #FFFFFF; border: 1px solid rgba(226, 232, 240, 0.95); border-radius: 10px; padding: 12px 15px; box-shadow: 0 2px 6px rgba(15, 34, 61, 0.03);">
-			<p style="font-size: 0.68rem; font-weight: 600; text-transform: uppercase; color: #64748B; margin: 0; letter-spacing: 0.04em;">Total Omset Rekap</p>
-			<p style="font-size: 1.2rem; font-weight: 800; color: #0F223D; margin: 4px 0 0 0; line-height: 1.2;">
-				<span style="font-size: 0.85rem; font-weight: 600; color: #C5A059;">Rp</span> {{ number_format($totalClosedRevenue, 0, ',', '.') }}
-			</p>
-		</div>
-	</div>
-
-	<!-- Action Button Export Excel -->
-	<div>
+<!-- Top Action Bar -->
+<div class="hz-toolbar">
+	<div class="hz-toolbar-right">
 		<form action="{{ route('close-order.export.excel') }}" method="GET" style="margin: 0;">
-			<button type="submit" 
-				style="display: inline-flex; align-items: center; gap: 6px; background: #0F223D; color: #FFFFFF; font-weight: 600; font-size: 0.78rem; padding: 7px 14px; border-radius: 8px; border: none; cursor: pointer; box-shadow: 0 2px 6px rgba(15, 34, 61, 0.14); transition: all 0.2s ease;"
-				onmouseover="this.style.background='#162C50'; this.style.boxShadow='0 0 16px rgba(197, 160, 89, 0.3)';" 
-				onmouseout="this.style.background='#0F223D'; this.style.boxShadow='0 2px 6px rgba(15, 34, 61, 0.14)';">
-				<i data-lucide="file-spreadsheet" style="width: 14px; height: 14px; color: #10B981;"></i>
+			<button type="submit" class="hz-btn hz-btn-excel">
+				<i data-lucide="file-spreadsheet"></i>
 				<span>Export Excel</span>
 			</button>
 		</form>
+	</div>
+</div>
+
+<!-- 3 Mini Summary Cards (Full Width Grid) -->
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 18px;">
+	<!-- 1. Total Shift -->
+	<div style="background: #FFFFFF; border: 1px solid #E4E4E7; border-radius: 10px; padding: 15px 18px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);">
+		<p style="font-size: 0.72rem; font-weight: 600; text-transform: uppercase; color: #64748B; margin: 0; letter-spacing: 0.04em;">Total Sesi Shift</p>
+		<p style="font-size: 1.3rem; font-weight: 800; color: #0F223D; margin: 6px 0 0 0; line-height: 1.2;">
+			{{ number_format($totalShiftsCount, 0, ',', '.') }} <span style="font-size: 0.78rem; font-weight: 500; color: #94A3B8;">Sesi</span>
+		</p>
+	</div>
+
+	<!-- 2. Status Shift Aktif -->
+	<div style="background: #FFFFFF; border: 1px solid #E4E4E7; border-radius: 10px; padding: 15px 18px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);">
+		<p style="font-size: 0.72rem; font-weight: 600; text-transform: uppercase; color: #64748B; margin: 0; letter-spacing: 0.04em;">Status Shift Kasir</p>
+		<div style="display: flex; align-items: center; gap: 7px; margin-top: 8px;">
+			@if($activeShift)
+				<span style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #10B981; box-shadow: 0 0 8px #10B981;"></span>
+				<span style="font-size: 0.92rem; font-weight: 700; color: #065F46;">Sedang Aktif</span>
+			@else
+				<span style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #94A3B8;"></span>
+				<span style="font-size: 0.92rem; font-weight: 700; color: #64748B;">Tidak Ada Shift Aktif</span>
+			@endif
+		</div>
+	</div>
+
+	<!-- 3. Total Omset Shift Closed -->
+	<div style="background: #FFFFFF; border: 1px solid #E4E4E7; border-radius: 10px; padding: 15px 18px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);">
+		<p style="font-size: 0.72rem; font-weight: 600; text-transform: uppercase; color: #64748B; margin: 0; letter-spacing: 0.04em;">Total Omset Rekap</p>
+		<p style="font-size: 1.3rem; font-weight: 800; color: #0F223D; margin: 6px 0 0 0; line-height: 1.2;">
+			<span style="font-size: 0.85rem; font-weight: 600; color: #C5A059;">Rp</span> {{ number_format($totalClosedRevenue, 0, ',', '.') }}
+		</p>
 	</div>
 </div>
 

@@ -4,27 +4,21 @@
 @section('page_subtitle', 'Daftar dan pengelolaan katalog produk pada sistem.')
 
 @section('content')
-<div class="hz-top-row" style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 20px; flex-wrap:wrap; gap:12px;">
-	<div class="hz-top-actions" style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; width:100%; justify-content:space-between;">
-		<form method="GET" action="{{ route('produk.index') }}" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-			<div style="position:relative; display:inline-flex; align-items:center;">
-				<svg style="position:absolute; left:12px; width:15px; height:15px; color:#94A3B8; pointer-events:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-					<circle cx="11" cy="11" r="8"></circle>
-					<line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-				</svg>
-				<input type="text" name="search" value="{{ request('search') }}" placeholder="Cari kode / nama / brand..." style="padding-left:36px; min-width:240px;">
-			</div>
-			<select name="per_page" onchange="this.form.submit()">
-				<option value="10" {{ request('per_page', 20) == 10 ? 'selected' : '' }}>10</option>
-				<option value="20" {{ request('per_page', 20) == 20 ? 'selected' : '' }}>20</option>
-				<option value="50" {{ request('per_page', 20) == 50 ? 'selected' : '' }}>50</option>
-			</select>
-		</form>
+<div class="hz-toolbar">
+	<form method="GET" action="{{ route('produk.index') }}" class="hz-toolbar-left">
+		<div class="hz-search-wrap">
+			<i data-lucide="search"></i>
+			<input type="text" name="search" value="{{ request('search') }}" placeholder="Cari kode / nama / brand..." style="min-width: 245px;">
+		</div>
+		<select name="per_page" onchange="this.form.submit()">
+			<option value="10" {{ request('per_page', 20) == 10 ? 'selected' : '' }}>10 / hal</option>
+			<option value="20" {{ request('per_page', 20) == 20 ? 'selected' : '' }}>20 / hal</option>
+			<option value="50" {{ request('per_page', 20) == 50 ? 'selected' : '' }}>50 / hal</option>
+		</select>
+	</form>
+	<div class="hz-toolbar-right">
 		<a href="{{ route('produk.create') }}" class="hz-btn hz-btn-primary">
-			<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-				<line x1="12" y1="5" x2="12" y2="19"></line>
-				<line x1="5" y1="12" x2="19" y2="12"></line>
-			</svg>
+			<i data-lucide="plus"></i>
 			<span>Tambah Produk</span>
 		</a>
 	</div>

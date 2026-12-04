@@ -4,56 +4,51 @@
 @section('page_subtitle', 'Pencatatan pengeluaran stok dan transaksi penjualan kasir toko.')
 
 @section('content')
-	<div class="hz-top-row" style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 20px; flex-wrap:wrap; gap:12px;">
-		<div class="hz-top-actions" style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; width:100%; justify-content:space-between;">
-			<form method="GET" action="{{ route('transaksi.keluar') }}" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-				<div style="position:relative; display:inline-flex; align-items:center;">
-					<svg style="position:absolute; left:12px; width:15px; height:15px; color:#94A3B8; pointer-events:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-						<circle cx="11" cy="11" r="8"></circle>
-						<line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-					</svg>
-					<input type="text" name="search" value="{{ request('search') }}" placeholder="Cari invoice / pelanggan / kota..." style="padding-left:36px; min-width:240px;">
-				</div>
-				@if(!session()->has('admin_id'))
-					<select name="admin_id" onchange="this.form.submit()">
-						<option value="">Semua Penjual</option>
-						<option value="owner" {{ request('admin_id') === 'owner' ? 'selected' : '' }}>Owner</option>
-						@if(!empty($admins))
-							@foreach($admins as $admin)
-								<option value="{{ $admin->id }}" {{ request('admin_id') == $admin->id ? 'selected' : '' }}>
-									{{ $admin->name }}
-								</option>
-							@endforeach
-						@endif
-					</select>
-				@endif
-				<select name="per_page" onchange="this.form.submit()">
-					<option value="10" {{ request('per_page', 20) == 10 ? 'selected' : '' }}>10</option>
-					<option value="20" {{ request('per_page', 20) == 20 ? 'selected' : '' }}>20</option>
-					<option value="50" {{ request('per_page', 20) == 50 ? 'selected' : '' }}>50</option>
+	<div class="hz-toolbar">
+		<form method="GET" action="{{ route('transaksi.keluar') }}" class="hz-toolbar-left">
+			<div class="hz-search-wrap">
+				<i data-lucide="search"></i>
+				<input type="text" name="search" value="{{ request('search') }}" placeholder="Cari invoice / pelanggan / kota..." style="min-width: 250px;">
+			</div>
+			@if(!session()->has('admin_id'))
+				<select name="admin_id" onchange="this.form.submit()">
+					<option value="">Semua Penjual</option>
+					<option value="owner" {{ request('admin_id') === 'owner' ? 'selected' : '' }}>Owner</option>
+					@if(!empty($admins))
+						@foreach($admins as $admin)
+							<option value="{{ $admin->id }}" {{ request('admin_id') == $admin->id ? 'selected' : '' }}>
+								{{ $admin->name }}
+							</option>
+						@endforeach
+					@endif
 				</select>
-			</form>
-			<a href="{{ route('transaksi.keluar.export.excel', request()->only('search', 'admin_id')) }}" style="border-radius:10px; border:1px solid #A7F3D0; background:#ECFDF5; color:#065F46; padding:8px 14px; font-size:0.85rem; font-weight:600; text-decoration:none; display:flex; align-items:center; gap:6px;">
-				<svg width="15" height="15" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-					<path d="M12 2V12M12 12L7 7M12 12L17 7M3 12V19C3 20.1046 3.89543 21 5 21H19C20.1046 21 21 20.1046 21 19V12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-				</svg>
-				<span>Excel</span>
+			@endif
+			<select name="per_page" onchange="this.form.submit()">
+				<option value="10" {{ request('per_page', 20) == 10 ? 'selected' : '' }}>10 / hal</option>
+				<option value="20" {{ request('per_page', 20) == 20 ? 'selected' : '' }}>20 / hal</option>
+				<option value="50" {{ request('per_page', 20) == 50 ? 'selected' : '' }}>50 / hal</option>
+			</select>
+		</form>
+
+		<div class="hz-toolbar-right">
+			<a href="{{ route('transaksi.keluar.export.excel', request()->only('search', 'admin_id')) }}" class="hz-btn hz-btn-excel">
+				<i data-lucide="file-spreadsheet"></i>
+				<span>Export Excel</span>
 			</a>
-			<a href="{{ route('transaksi.keluar.export.pdf', request()->only('search', 'admin_id')) }}" style="border-radius:10px; border:1px solid #FECACA; background:#FEF2F2; color:#991B1B; padding:8px 14px; font-size:0.85rem; font-weight:600; text-decoration:none; display:flex; align-items:center; gap:6px;">
-				<svg width="15" height="15" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-					<path d="M12 2V12M12 12L7 7M12 12L17 7M3 12V19C3 20.1046 3.89543 21 5 21H19C20.1046 21 21 20.1046 21 19V12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-				</svg>
-				<span>PDF</span>
+			<a href="{{ route('transaksi.keluar.export.pdf', request()->only('search', 'admin_id')) }}" class="hz-btn hz-btn-pdf">
+				<i data-lucide="file-text"></i>
+				<span>Export PDF</span>
 			</a>
-			<form id="keluar-bulk-delete-form" onsubmit="return false;">
-				<button type="button" id="keluar-bulk-delete-btn" style="display:none; border-radius:10px; border:none; background:#DC2626; color:#FFFFFF; padding:8px 14px; font-size:0.85rem; font-weight:600; cursor:pointer;">
-					Hapus Terpilih
+			<form id="keluar-bulk-delete-form" onsubmit="return false;" style="margin: 0;">
+				<button type="button" id="keluar-bulk-delete-btn" class="hz-btn hz-btn-danger" style="display:none;">
+					<i data-lucide="trash-2"></i>
+					<span>Hapus Terpilih</span>
 				</button>
 			</form>
 		</div>
 	</div>
 
-	<section class="hz-secondary-grid" style="margin-top: 24px;">
+	<section class="hz-secondary-grid" style="margin-top: 16px;">
 		<div class="hz-card" style="grid-column: 1 / -1;">
 			<div class="hz-card-header" style="margin-bottom: 12px;">
 				<div>

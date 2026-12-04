@@ -518,26 +518,63 @@
 				margin: 0;
 			}
 
-			/* Global Horizon Form & Button Standards (Superadmin Match) */
-			.hz-btn, .hz-btn-primary {
-				background: #0F223D !important;
-				color: #FFFFFF !important;
-				border: none !important;
-				border-radius: 8px !important;
-				padding: 7px 14px !important;
+			/* Global Horizon Toolbar & Unified Button Standards */
+			.hz-toolbar {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				gap: 10px;
+				margin-bottom: 16px;
+				flex-wrap: wrap;
+				width: 100%;
+			}
+
+			.hz-toolbar-left {
+				display: flex;
+				align-items: center;
+				gap: 8px;
+				flex-wrap: wrap;
+			}
+
+			.hz-toolbar-right {
+				display: flex;
+				align-items: center;
+				gap: 8px;
+				flex-wrap: wrap;
+				margin-left: auto;
+			}
+
+			.hz-btn, .hz-btn-primary, .hz-btn-secondary, .hz-btn-excel, .hz-btn-pdf, .hz-btn-danger {
+				border-radius: 7px !important;
+				padding: 6px 12px !important;
 				font-weight: 600 !important;
-				font-size: 0.8rem !important;
+				font-size: 0.78rem !important;
+				line-height: 1.25 !important;
 				display: inline-flex !important;
 				align-items: center !important;
+				justify-content: center !important;
 				gap: 6px !important;
 				text-decoration: none !important;
-				box-shadow: 0 1px 4px rgba(15, 34, 61, 0.14) !important;
 				cursor: pointer !important;
+				white-space: nowrap !important;
 				transition: all 0.15s ease !important;
+				font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+			}
+
+			.hz-btn:not(.hz-btn-secondary):not(.hz-btn-excel):not(.hz-btn-pdf):not(.hz-btn-danger),
+			.hz-btn-primary {
+				background: #0F223D !important;
+				color: #FFFFFF !important;
+				border: 1px solid #0F223D !important;
+				box-shadow: 0 1px 3px rgba(15, 34, 61, 0.14) !important;
 			}
 
 			.hz-btn svg, .hz-btn i,
-			.hz-btn-primary svg, .hz-btn-primary i {
+			.hz-btn-primary svg, .hz-btn-primary i,
+			.hz-btn-secondary svg, .hz-btn-secondary i,
+			.hz-btn-excel svg, .hz-btn-excel i,
+			.hz-btn-pdf svg, .hz-btn-pdf i,
+			.hz-btn-danger svg, .hz-btn-danger i {
 				width: 14px !important;
 				height: 14px !important;
 				flex-shrink: 0 !important;
@@ -600,38 +637,83 @@
 				50% { opacity: 0.45; }
 			}
 
-			.hz-btn:hover, .hz-btn-primary:hover {
+			.hz-btn:not(.hz-btn-secondary):not(.hz-btn-excel):not(.hz-btn-pdf):not(.hz-btn-danger):hover,
+			.hz-btn-primary:hover {
 				background: #1B355A !important;
+				border-color: #1B355A !important;
 				color: #FFFFFF !important;
-				box-shadow: 0 0 14px rgba(15, 34, 61, 0.25) !important;
+				box-shadow: 0 2px 8px rgba(15, 34, 61, 0.2) !important;
 			}
 
 			.hz-btn-secondary {
 				background: #FFFFFF !important;
-				color: #475569 !important;
-				border: 1px solid #CBD5E1 !important;
-				box-shadow: none !important;
+				color: #09090B !important;
+				border: 1px solid #E4E4E7 !important;
+				box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03) !important;
 			}
 
 			.hz-btn-secondary:hover {
-				background: #F8FAFC !important;
-				color: #0F223D !important;
+				background: #F4F4F5 !important;
+				border-color: #D4D4D8 !important;
+				color: #09090B !important;
 			}
 
-			/* Global Form Controls in Top Actions */
+			.hz-btn-excel {
+				background: #ECFDF5 !important;
+				color: #065F46 !important;
+				border: 1px solid #A7F3D0 !important;
+				box-shadow: 0 1px 2px rgba(6, 95, 70, 0.05) !important;
+			}
+
+			.hz-btn-excel:hover {
+				background: #D1FAE5 !important;
+				border-color: #6EE7B7 !important;
+				color: #064E3B !important;
+			}
+
+			.hz-btn-pdf {
+				background: #FEF2F2 !important;
+				color: #991B1B !important;
+				border: 1px solid #FECACA !important;
+				box-shadow: 0 1px 2px rgba(153, 27, 27, 0.05) !important;
+			}
+
+			.hz-btn-pdf:hover {
+				background: #FEE2E2 !important;
+				border-color: #FCA5A5 !important;
+				color: #7F1D1D !important;
+			}
+
+			.hz-btn-danger {
+				background: #DC2626 !important;
+				color: #FFFFFF !important;
+				border: 1px solid #DC2626 !important;
+				box-shadow: 0 1px 3px rgba(220, 38, 38, 0.18) !important;
+			}
+
+			.hz-btn-danger:hover {
+				background: #B91C1C !important;
+				border-color: #B91C1C !important;
+				color: #FFFFFF !important;
+			}
+
+			/* Global Form Controls in Top Actions & Toolbar */
 			.hz-top-actions input,
 			.hz-top-actions select,
+			.hz-toolbar input,
+			.hz-toolbar select,
 			.filter-form input,
 			.filter-form select {
-				border-radius: 10px !important;
-				border: 1px solid #CBD5E1 !important;
+				border-radius: 7px !important;
+				border: 1px solid #E4E4E7 !important;
 				background: #FFFFFF !important;
-				color: #0F223D !important;
-				font-size: 0.85rem !important;
-				padding: 8px 12px !important;
+				color: #09090B !important;
+				font-size: 0.78rem !important;
+				line-height: 1.25 !important;
+				padding: 6px 11px !important;
 				outline: none !important;
-				box-shadow: 0 1px 2px rgba(15, 34, 61, 0.04) !important;
-				font-family: inherit !important;
+				box-shadow: 0 1px 2px rgba(15, 34, 61, 0.03) !important;
+				font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
 			}
 
 			.search-input-wrap,
@@ -660,27 +742,29 @@
 			.hz-search-wrap input,
 			.hz-top-actions input.search-input,
 			.hz-top-actions input[name="search"],
+			.hz-toolbar input.search-input,
+			.hz-toolbar input[name="search"],
 			.filter-form input.search-input,
 			.filter-form input[name="search"] {
-				padding-left: 38px !important;
+				padding-left: 34px !important;
 			}
 
 			.hz-top-actions input:focus,
-			.hz-top-actions select:focus {
-				border-color: #0F223D !important;
-				box-shadow: 0 0 0 3px rgba(15, 34, 61, 0.08) !important;
+			.hz-top-actions select:focus,
+			.hz-toolbar input:focus,
+			.hz-toolbar select:focus {
+				border-color: #2563EB !important;
+				box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12) !important;
 			}
 
-			.hz-top-actions button[type="submit"] {
-				border-radius: 10px !important;
-				border: none !important;
-				background: #0F223D !important;
-				color: #FFFFFF !important;
-				font-size: 0.85rem !important;
+			.hz-top-actions button[type="submit"],
+			.hz-toolbar .hz-btn-filter-submit {
+				border-radius: 7px !important;
+				font-size: 0.78rem !important;
 				font-weight: 600 !important;
-				padding: 8px 16px !important;
+				padding: 6px 12px !important;
+				line-height: 1.25 !important;
 				cursor: pointer !important;
-				box-shadow: 0 2px 6px rgba(15, 34, 61, 0.15) !important;
 			}
 
 			/* Global Tables inside hz-card */

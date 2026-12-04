@@ -4,46 +4,44 @@
 @section('page_subtitle', 'Riwayat lengkap transaksi masuk dan keluar produk dalam inventory.')
 
 @section('content')
-	<div class="hz-top-row" style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 20px; flex-wrap:wrap; gap:12px;">
-		<div class="hz-top-actions" style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; width:100%; justify-content:space-between;">
-			<form method="GET" action="{{ route('produk.log') }}" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-				<select name="tipe" onchange="this.form.submit()" style="border-radius:10px; border:1px solid #CBD5E1; background:#FFFFFF; padding:8px 12px; font-size:0.85rem; color:#0F223D; outline:none;">
-					<option value="" {{ !request('tipe') ? 'selected' : '' }}>Semua Tipe</option>
-					<option value="masuk" {{ request('tipe') === 'masuk' ? 'selected' : '' }}>Masuk</option>
-					<option value="keluar" {{ request('tipe') === 'keluar' ? 'selected' : '' }}>Keluar</option>
-				</select>
-				
-				<div style="position: relative; display: flex; align-items: center;">
-					<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2" style="position: absolute; left: 12px; pointer-events: none;">
-						<circle cx="11" cy="11" r="8"></circle>
-						<line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-					</svg>
-					<input type="text" name="search" value="{{ request('search') }}" placeholder="Cari produk / referensi" style="border-radius:10px; border:1px solid #CBD5E1; background:#FFFFFF; padding:8px 12px 8px 34px; font-size:0.85rem; color:#0F223D; min-width:200px; outline:none;">
-				</div>
-				
-				<input type="date" name="start_date" value="{{ request('start_date') }}" style="border-radius:10px; border:1px solid #CBD5E1; background:#FFFFFF; padding:8px 12px; font-size:0.85rem; color:#0F223D; outline:none;">
-				<input type="date" name="end_date" value="{{ request('end_date') }}" style="border-radius:10px; border:1px solid #CBD5E1; background:#FFFFFF; padding:8px 12px; font-size:0.85rem; color:#0F223D; outline:none;">
-				
-				<select name="per_page" onchange="this.form.submit()" style="border-radius:10px; border:1px solid #CBD5E1; background:#FFFFFF; padding:8px 12px; font-size:0.85rem; color:#0F223D; outline:none;">
-					<option value="10" {{ request('per_page', 20) == 10 ? 'selected' : '' }}>10</option>
-					<option value="20" {{ request('per_page', 20) == 20 ? 'selected' : '' }}>20</option>
-					<option value="50" {{ request('per_page', 20) == 50 ? 'selected' : '' }}>50</option>
-					<option value="100" {{ request('per_page', 20) == 100 ? 'selected' : '' }}>100</option>
-				</select>
-				
-				<button type="submit" style="border-radius:10px; border:none; background:#0F223D; color:#FFFFFF; padding:8px 16px; font-size:0.85rem; font-weight:600; cursor:pointer;">
-					Filter
-				</button>
-			</form>
-			
-			<div style="display:flex; gap:8px;">
-				<a href="{{ route('produk.log.export.excel', request()->only('tipe', 'search', 'start_date', 'end_date')) }}" class="hz-btn" style="border-radius:10px; border:1px solid #E2E8F0; background:#FFFFFF; color:#0F223D; padding:8px 14px; font-size:0.85rem; font-weight:600; text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
-					📊 Excel
-				</a>
-				<a href="{{ route('produk.log.export.pdf', request()->only('tipe', 'search', 'start_date', 'end_date')) }}" class="hz-btn" style="border-radius:10px; border:1px solid #E2E8F0; background:#FFFFFF; color:#0F223D; padding:8px 14px; font-size:0.85rem; font-weight:600; text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
-					📄 PDF
-				</a>
+	<div class="hz-toolbar">
+		<form method="GET" action="{{ route('produk.log') }}" class="hz-toolbar-left">
+			<select name="tipe" onchange="this.form.submit()">
+				<option value="" {{ !request('tipe') ? 'selected' : '' }}>Semua Tipe</option>
+				<option value="masuk" {{ request('tipe') === 'masuk' ? 'selected' : '' }}>Masuk</option>
+				<option value="keluar" {{ request('tipe') === 'keluar' ? 'selected' : '' }}>Keluar</option>
+			</select>
+
+			<div class="hz-search-wrap">
+				<i data-lucide="search"></i>
+				<input type="text" name="search" value="{{ request('search') }}" placeholder="Cari produk / referensi..." style="min-width: 220px;">
 			</div>
+
+			<input type="date" name="start_date" value="{{ request('start_date') }}">
+			<input type="date" name="end_date" value="{{ request('end_date') }}">
+
+			<select name="per_page" onchange="this.form.submit()">
+				<option value="10" {{ request('per_page', 20) == 10 ? 'selected' : '' }}>10 / hal</option>
+				<option value="20" {{ request('per_page', 20) == 20 ? 'selected' : '' }}>20 / hal</option>
+				<option value="50" {{ request('per_page', 20) == 50 ? 'selected' : '' }}>50 / hal</option>
+				<option value="100" {{ request('per_page', 20) == 100 ? 'selected' : '' }}>100 / hal</option>
+			</select>
+
+			<button type="submit" class="hz-btn hz-btn-primary">
+				<i data-lucide="search"></i>
+				<span>Cari</span>
+			</button>
+		</form>
+
+		<div class="hz-toolbar-right">
+			<a href="{{ route('produk.log.export.excel', request()->only('tipe', 'search', 'start_date', 'end_date')) }}" class="hz-btn hz-btn-excel">
+				<i data-lucide="file-spreadsheet"></i>
+				<span>Export Excel</span>
+			</a>
+			<a href="{{ route('produk.log.export.pdf', request()->only('tipe', 'search', 'start_date', 'end_date')) }}" class="hz-btn hz-btn-pdf">
+				<i data-lucide="file-text"></i>
+				<span>Export PDF</span>
+			</a>
 		</div>
 	</div>
 

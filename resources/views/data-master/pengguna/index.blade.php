@@ -5,17 +5,16 @@
 
 @section('content')
 <!-- Top Actions -->
-<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
+<div class="hz-toolbar">
 	<a href="{{ route('data-master.index') }}" class="hz-btn-back" title="Kembali ke Data Master">
 		<i data-lucide="arrow-left"></i>
 	</a>
-	<button type="button" onclick="openTambahPenggunaModal()" 
-		style="display: inline-flex; align-items: center; gap: 8px; background: #0F223D; color: #FFFFFF; font-weight: 600; font-size: 0.85rem; padding: 10px 18px; border-radius: 10px; border: none; cursor: pointer; box-shadow: 0 2px 8px rgba(15, 34, 61, 0.15); transition: all 0.2s ease;"
-		onmouseover="this.style.background='#162C50'; this.style.boxShadow='0 0 16px rgba(197, 160, 89, 0.3)';" 
-		onmouseout="this.style.background='#0F223D'; this.style.boxShadow='0 2px 8px rgba(15, 34, 61, 0.15)';">
-		<i data-lucide="user-plus" style="width: 16px; height: 16px; color: #C5A059;"></i>
-		<span>+ Tambah Pengguna</span>
-	</button>
+	<div class="hz-toolbar-right">
+		<button type="button" onclick="openTambahPenggunaModal()" class="hz-btn hz-btn-primary">
+			<i data-lucide="user-plus"></i>
+			<span>Tambah Pengguna</span>
+		</button>
+	</div>
 </div>
 
 @if ($message = Session::get('success'))
